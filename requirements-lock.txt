@@ -1,0 +1,11 @@
+matplotlib==3.11.2
+numpy==2.5.3
+pandas==3.0.5
+pyarrow==26.0.1
+pyproj==3.8.0
+pytest==9.1.1
+scikit-learn==1.9.1
+scipy==1.18.1
+tifffile==2026.9.20
+torch==2.15.0+cpu
+zarr==3.4.2

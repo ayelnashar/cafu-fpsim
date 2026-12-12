@@ -1,0 +1,22 @@
+{
+ "meta": {
+  "operator": "B",
+  "region_origin": [
+   623086.8322268565,
+   480031.74342425074
+  ],
+  "hist_days": [
+   "2024-06-27",
+   "2024-07-01",
+   "2024-07-04",
+   "2024-07-05",
+   "2024-10-13"
+  ],
+  "later_days_with_data": [],
+  "candidates": [],
+  "n_cells": 27,
+  "skipped": "fewer than 2 later days with >= 50 snapshots, or no candidate",
+  "region_index": 2
+ },
+ "rows": []
+}

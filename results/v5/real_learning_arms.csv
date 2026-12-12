@@ -1,0 +1,12 @@
+method,p50c,avail
+bkm_twin,160.0112,1.0
+bkm_twin_gnss10,162.2495,1.0
+bkm_twin_gnss_all,163.1185,1.0
+bkm_twin_hmm,162.6717,0.9811
+bkm_twin_param,161.5093,1.0
+bkm_twin_pseudo,162.55,1.0
+bkm_twin_pseudo_min5,165.6545,1.0
+bkm_twin_pseudo_unet,159.4449,1.0
+resurvey_aug,131.8656,1.0
+resurvey_fixed,169.7559,0.9232
+stale,176.6241,0.8182

@@ -1,0 +1,32 @@
+{
+ "meta": {
+  "operator": "C",
+  "region_origin": [
+   623085.5975765167,
+   480531.11347129976
+  ],
+  "hist_days": [
+   "2024-06-27",
+   "2024-07-01",
+   "2024-07-04",
+   "2024-07-05",
+   "2024-10-13"
+  ],
+  "later_days_with_data": [
+   "2024-10-27",
+   "2025-02-08"
+  ],
+  "candidates": [
+   17191
+  ],
+  "n_cells": 56,
+  "calibration_failed": [
+   [
+    17191,
+    "need at least one array to concatenate"
+   ]
+  ],
+  "region_index": 2
+ },
+ "rows": []
+}

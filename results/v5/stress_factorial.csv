@@ -1,0 +1,5 @@
+cohort,area,gain,den,n
+0-8,nominal,0.301,4.123,9
+0-8,stressed,1.803,6.685,9
+500-508,nominal,1.521,4.39,9
+500-508,stressed,3.864,6.673,9

@@ -1,0 +1,633 @@
+{
+ "gate_ratio": 0.9357962666240098,
+ "mixed_common_fix": [
+  {
+   "exp": "E1",
+   "method": "twin_pseudo",
+   "common_fix_gain_m": 15.626052828677174,
+   "p": 0.0048828125,
+   "avail_stale": 0.9688888888888889,
+   "avail_method": 0.9826666666666668
+  },
+  {
+   "exp": "E4",
+   "method": "twin",
+   "common_fix_gain_m": 17.532745511202446,
+   "p": 0.00048828125,
+   "avail_stale": 0.970611111111111,
+   "avail_method": 0.970611111111111
+  }
+ ],
+ "E5": {
+  "cities_with_rf_footprint": 11,
+  "stale": 40.60040061022971,
+  "isac": 19.988886052635635,
+  "resurvey": 15.582185547970562,
+  "updates_made": 9,
+  "iou_below_0.2_all12": 2
+ },
+ "drift": [
+  {
+   "detector": "LOO",
+   "exp": "E6az",
+   "n": 10,
+   "threshold_db": 1.500001,
+   "right_cell": 10,
+   "ci": [
+    0.6915028921812392,
+    1.0
+   ],
+   "full_vector": 5,
+   "stale": 36.08773138572969,
+   "policy": 21.552159604532346,
+   "resurvey": 20.215618794990426,
+   "p": 0.001953125
+  },
+  {
+   "detector": "LOO",
+   "exp": "E6tilt",
+   "n": 10,
+   "threshold_db": 1.500001,
+   "right_cell": 3,
+   "ci": [
+    0.06673951117773447,
+    0.6524528500599973
+   ],
+   "full_vector": 0,
+   "stale": 29.779342855083957,
+   "policy": 28.391409340894928,
+   "resurvey": 23.701439083832728,
+   "p": 0.25
+  },
+  {
+   "detector": "LOO",
+   "exp": "E6ctrl",
+   "n": 10,
+   "threshold_db": 1.500001,
+   "alarms": 0,
+   "ci": [
+    0.0,
+    0.3084971078187607
+   ]
+  },
+  {
+   "detector": "standard",
+   "exp": "E6az",
+   "n": 10,
+   "threshold_db": 0.500001,
+   "right_cell": 10,
+   "ci": [
+    0.6915028921812392,
+    1.0
+   ],
+   "full_vector": 5,
+   "stale": 36.08773138572969,
+   "policy": 21.552159604532346,
+   "resurvey": 20.215618794990426,
+   "p": 0.001953125
+  },
+  {
+   "detector": "standard",
+   "exp": "E6tilt",
+   "n": 10,
+   "threshold_db": 0.500001,
+   "right_cell": 6,
+   "ci": [
+    0.26237807660694507,
+    0.8784477418801728
+   ],
+   "full_vector": 0,
+   "stale": 29.779342855083957,
+   "policy": 26.340474722667505,
+   "resurvey": 23.701439083832728,
+   "p": 0.03125
+  },
+  {
+   "detector": "standard",
+   "exp": "E6ctrl",
+   "n": 10,
+   "threshold_db": 0.500001,
+   "alarms": 0,
+   "ci": [
+    0.0,
+    0.3084971078187607
+   ]
+  }
+ ],
+ "stress_factorial": [
+  {
+   "cohort": "0-8",
+   "area": "nominal",
+   "gain": 0.301,
+   "den": 4.123,
+   "n": 9
+  },
+  {
+   "cohort": "0-8",
+   "area": "stressed",
+   "gain": 1.803,
+   "den": 6.685,
+   "n": 9
+  },
+  {
+   "cohort": "500-508",
+   "area": "nominal",
+   "gain": 1.521,
+   "den": 4.39,
+   "n": 9
+  },
+  {
+   "cohort": "500-508",
+   "area": "stressed",
+   "gain": 3.864,
+   "den": 6.673,
+   "n": 9
+  }
+ ],
+ "stress": [
+  {
+   "truth": "UMa truth",
+   "exp": "E1",
+   "cities": 9,
+   "gain": 6.234075193875755,
+   "wins": 8,
+   "p": 0.02734375,
+   "recovery": 0.2965014618878865
+  },
+  {
+   "truth": "UMa truth",
+   "exp": "E4",
+   "cities": 9,
+   "gain": 7.064059735252244,
+   "wins": 9,
+   "p": 0.00390625,
+   "recovery": 0.858171163053187
+  },
+  {
+   "truth": "25 % steering-insensitive",
+   "exp": "E1",
+   "cities": 9,
+   "gain": 3.6983452191112764,
+   "wins": 6,
+   "p": 0.12890625,
+   "recovery": 0.18497269171887032
+  },
+  {
+   "truth": "25 % steering-insensitive",
+   "exp": "E4",
+   "cities": 9,
+   "gain": 4.109715398572281,
+   "wins": 9,
+   "p": 0.00390625,
+   "recovery": 0.6285860806917786
+  },
+  {
+   "truth": "50 % steering-insensitive",
+   "exp": "E1",
+   "cities": 9,
+   "gain": 2.643392378388396,
+   "wins": 6,
+   "p": 0.12890625,
+   "recovery": 0.1337464618818575
+  },
+  {
+   "truth": "50 % steering-insensitive",
+   "exp": "E4",
+   "cities": 9,
+   "gain": 3.863745734578298,
+   "wins": 9,
+   "p": 0.00390625,
+   "recovery": 0.5790269899225264
+  },
+  {
+   "truth": "COST-231 truth",
+   "exp": "E1",
+   "cities": 9,
+   "gain": 8.519451321489768,
+   "wins": 8,
+   "p": 0.0078125,
+   "recovery": 0.3099568520283942
+  },
+  {
+   "truth": "COST-231 truth",
+   "exp": "E4",
+   "cities": 9,
+   "gain": 8.236052316680691,
+   "wins": 9,
+   "p": 0.00390625,
+   "recovery": 0.6586602507938215
+  }
+ ],
+ "real_splits_total": 41,
+ "real_affected": [
+  {
+   "method": "bkm_twin",
+   "p50c": 160.0112,
+   "p95c": 618.5419,
+   "avail": 1.0,
+   "s100": 0.3607,
+   "s250": 0.6799,
+   "sites": 17,
+   "regions": 5
+  },
+  {
+   "method": "resurvey_aug",
+   "p50c": 131.8656,
+   "p95c": 571.9723,
+   "avail": 1.0,
+   "s100": 0.436,
+   "s250": 0.7369,
+   "sites": 17,
+   "regions": 5
+  },
+  {
+   "method": "stale",
+   "p50c": 176.6241,
+   "p95c": 717.9458,
+   "avail": 0.8182,
+   "s100": 0.3027,
+   "s250": 0.5345,
+   "sites": 17,
+   "regions": 5
+  },
+  {
+   "method": "uma_prior",
+   "p50c": 164.9425,
+   "p95c": 591.7651,
+   "avail": 1.0,
+   "s100": 0.3375,
+   "s250": 0.6869,
+   "sites": 17,
+   "regions": 5
+  }
+ ],
+ "real_all": [
+  {
+   "method": "bkm_twin",
+   "p50c": 128.3639,
+   "p95c": 612.0812,
+   "avail": 1.0,
+   "s100": 0.4351,
+   "s250": 0.7362,
+   "sites": 19,
+   "regions": 6
+  },
+  {
+   "method": "resurvey_aug",
+   "p50c": 119.3959,
+   "p95c": 596.2443,
+   "avail": 1.0,
+   "s100": 0.4636,
+   "s250": 0.7598,
+   "sites": 19,
+   "regions": 6
+  },
+  {
+   "method": "stale",
+   "p50c": 127.4628,
+   "p95c": 624.3405,
+   "avail": 0.9402,
+   "s100": 0.4194,
+   "s250": 0.6966,
+   "sites": 19,
+   "regions": 6
+  },
+  {
+   "method": "uma_prior",
+   "p50c": 127.8047,
+   "p95c": 605.9555,
+   "avail": 1.0,
+   "s100": 0.4276,
+   "s250": 0.7351,
+   "sites": 19,
+   "regions": 6
+  }
+ ],
+ "real_near_db": [
+  {
+   "method": "bkm_twin",
+   "p50c": 120.1313,
+   "p95c": 573.8491,
+   "avail": 1.0,
+   "s100": 0.4419,
+   "s250": 0.7572,
+   "sites": 19,
+   "regions": 6
+  },
+  {
+   "method": "resurvey_aug",
+   "p50c": 115.3482,
+   "p95c": 562.7094,
+   "avail": 1.0,
+   "s100": 0.4597,
+   "s250": 0.7705,
+   "sites": 19,
+   "regions": 6
+  },
+  {
+   "method": "stale",
+   "p50c": 119.0386,
+   "p95c": 583.3725,
+   "avail": 0.9463,
+   "s100": 0.4296,
+   "s250": 0.7237,
+   "sites": 19,
+   "regions": 6
+  },
+  {
+   "method": "uma_prior",
+   "p50c": 121.1961,
+   "p95c": 568.5374,
+   "avail": 1.0,
+   "s100": 0.433,
+   "s250": 0.7564,
+   "sites": 19,
+   "regions": 6
+  }
+ ],
+ "real_affected_near": [
+  {
+   "method": "bkm_twin",
+   "p50c": 141.1618,
+   "p95c": 579.7154,
+   "avail": 1.0,
+   "s100": 0.391,
+   "s250": 0.7144,
+   "sites": 17,
+   "regions": 5
+  },
+  {
+   "method": "resurvey_aug",
+   "p50c": 121.6479,
+   "p95c": 552.3543,
+   "avail": 1.0,
+   "s100": 0.4599,
+   "s250": 0.756,
+   "sites": 17,
+   "regions": 5
+  },
+  {
+   "method": "stale",
+   "p50c": 155.4151,
+   "p95c": 669.1449,
+   "avail": 0.8273,
+   "s100": 0.3322,
+   "s250": 0.5681,
+   "sites": 17,
+   "regions": 5
+  },
+  {
+   "method": "uma_prior",
+   "p50c": 146.1908,
+   "p95c": 572.2561,
+   "avail": 1.0,
+   "s100": 0.3673,
+   "s250": 0.7184,
+   "sites": 17,
+   "regions": 5
+  }
+ ],
+ "real_eligibility_curve": [
+  {
+   "min_reports": 25,
+   "sites": 18,
+   "regions": 5,
+   "mean_gain": 14.797242926587975,
+   "median_gain": 16.376901746241316,
+   "p_site": 0.030364990234375,
+   "p_regions": 0.0625
+  },
+  {
+   "min_reports": 50,
+   "sites": 17,
+   "regions": 5,
+   "mean_gain": 16.61288338924695,
+   "median_gain": 15.52349682173238,
+   "p_site": 0.044769287109375,
+   "p_regions": 0.1875
+  },
+  {
+   "min_reports": 100,
+   "sites": 15,
+   "regions": 5,
+   "mean_gain": 20.755846820988722,
+   "median_gain": 15.52349682173238,
+   "p_site": 0.01507568359375,
+   "p_regions": 0.1875
+  },
+  {
+   "min_reports": 200,
+   "sites": 9,
+   "regions": 2,
+   "mean_gain": 7.045236619454867,
+   "median_gain": 6.6912438560278815,
+   "p_site": 0.359375,
+   "p_regions": 0.5
+  }
+ ],
+ "real_learning_arms": [
+  {
+   "method": "bkm_twin",
+   "p50c": 160.0112,
+   "avail": 1.0
+  },
+  {
+   "method": "bkm_twin_gnss10",
+   "p50c": 162.2495,
+   "avail": 1.0
+  },
+  {
+   "method": "bkm_twin_gnss_all",
+   "p50c": 163.1185,
+   "avail": 1.0
+  },
+  {
+   "method": "bkm_twin_hmm",
+   "p50c": 162.6717,
+   "avail": 0.9811
+  },
+  {
+   "method": "bkm_twin_param",
+   "p50c": 161.5093,
+   "avail": 1.0
+  },
+  {
+   "method": "bkm_twin_pseudo",
+   "p50c": 162.55,
+   "avail": 1.0
+  },
+  {
+   "method": "bkm_twin_pseudo_min5",
+   "p50c": 165.6545,
+   "avail": 1.0
+  },
+  {
+   "method": "bkm_twin_pseudo_unet",
+   "p50c": 159.4449,
+   "avail": 1.0
+  },
+  {
+   "method": "resurvey_aug",
+   "p50c": 131.8656,
+   "avail": 1.0
+  },
+  {
+   "method": "resurvey_fixed",
+   "p50c": 169.7559,
+   "avail": 0.9232
+  },
+  {
+   "method": "stale",
+   "p50c": 176.6241,
+   "avail": 0.8182
+  }
+ ],
+ "real_nn": {
+  "bkm_twin": 160.011,
+  "nn_ft_old_control": 274.357,
+  "nn_ft_regen": 265.205,
+  "nn_ft_resurvey": 257.731,
+  "nn_stale": 286.462,
+  "stale": 176.624
+ },
+ "real_fit_counts": {
+  "point": {
+   "entries": 148,
+   "median": 0.0,
+   "zero": 81,
+   "ge5": 54,
+   "ge20": 21
+  },
+  "hmm": {
+   "entries": 148,
+   "median": 0.0,
+   "zero": 80,
+   "ge5": 63,
+   "ge20": 44
+  }
+ },
+ "real_regions_with_affected_sites": [
+  "A0",
+  "A1",
+  "A2",
+  "A3",
+  "C1"
+ ],
+ "real_test_days_used": [
+  "2024-10-14",
+  "2024-10-27",
+  "2025-02-08"
+ ],
+ "E2": [
+  {
+   "region": 0,
+   "seed": 0,
+   "n_unlab": 607,
+   "n_test": 462,
+   "site_estimated": true,
+   "max_fit_n": 4,
+   "stale_p50": 96.18,
+   "stale_avail": 1.0,
+   "resurvey_same_day_labels_p50": 106.557,
+   "resurvey_same_day_labels_avail": 1.0,
+   "refresh_old_only_p50": 96.507,
+   "refresh_old_only_avail": 1.0,
+   "new_only_prior_p50": 96.875,
+   "new_only_prior_avail": 1.0,
+   "new_only_pseudo_p50": 96.875,
+   "new_only_pseudo_avail": 1.0,
+   "new_only_param_p50": 96.875,
+   "new_only_param_avail": 1.0,
+   "both_p50": 95.49,
+   "both_avail": 1.0
+  },
+  {
+   "region": 0,
+   "seed": 1,
+   "n_unlab": 593,
+   "n_test": 496,
+   "site_estimated": true,
+   "max_fit_n": 3,
+   "stale_p50": 88.543,
+   "stale_avail": 1.0,
+   "resurvey_same_day_labels_p50": 88.231,
+   "resurvey_same_day_labels_avail": 1.0,
+   "refresh_old_only_p50": 89.371,
+   "refresh_old_only_avail": 1.0,
+   "new_only_prior_p50": 88.543,
+   "new_only_prior_avail": 1.0,
+   "new_only_pseudo_p50": 88.543,
+   "new_only_pseudo_avail": 1.0,
+   "new_only_param_p50": 88.543,
+   "new_only_param_avail": 1.0,
+   "both_p50": 88.51,
+   "both_avail": 1.0
+  },
+  {
+   "region": 0,
+   "seed": 2,
+   "n_unlab": 573,
+   "n_test": 498,
+   "site_estimated": false,
+   "max_fit_n": 0,
+   "stale_p50": 88.033,
+   "stale_avail": 0.998,
+   "resurvey_same_day_labels_p50": 91.148,
+   "resurvey_same_day_labels_avail": 0.998,
+   "refresh_old_only_p50": 91.148,
+   "refresh_old_only_avail": 0.998,
+   "new_only_prior_p50": NaN,
+   "new_only_prior_avail": NaN,
+   "new_only_pseudo_p50": NaN,
+   "new_only_pseudo_avail": NaN,
+   "new_only_param_p50": NaN,
+   "new_only_param_avail": NaN,
+   "both_p50": NaN,
+   "both_avail": NaN
+  },
+  {
+   "region": 0,
+   "seed": 3,
+   "n_unlab": 599,
+   "n_test": 442,
+   "site_estimated": true,
+   "max_fit_n": 1,
+   "stale_p50": 87.455,
+   "stale_avail": 0.998,
+   "resurvey_same_day_labels_p50": 93.85,
+   "resurvey_same_day_labels_avail": 1.0,
+   "refresh_old_only_p50": 86.165,
+   "refresh_old_only_avail": 0.998,
+   "new_only_prior_p50": 88.185,
+   "new_only_prior_avail": 1.0,
+   "new_only_pseudo_p50": 88.185,
+   "new_only_pseudo_avail": 1.0,
+   "new_only_param_p50": 88.185,
+   "new_only_param_avail": 1.0,
+   "both_p50": 88.827,
+   "both_avail": 1.0
+  },
+  {
+   "region": 0,
+   "seed": 4,
+   "n_unlab": 583,
+   "n_test": 474,
+   "site_estimated": true,
+   "max_fit_n": 1,
+   "stale_p50": 105.169,
+   "stale_avail": 0.998,
+   "resurvey_same_day_labels_p50": 103.81,
+   "resurvey_same_day_labels_avail": 1.0,
+   "refresh_old_only_p50": 107.208,
+   "refresh_old_only_avail": 0.998,
+   "new_only_prior_p50": 104.621,
+   "new_only_prior_avail": 1.0,
+   "new_only_pseudo_p50": 104.621,
+   "new_only_pseudo_avail": 1.0,
+   "new_only_param_p50": 104.621,
+   "new_only_param_avail": 1.0,
+   "both_p50": 106.865,
+   "both_avail": 1.0
+  }
+ ]
+}

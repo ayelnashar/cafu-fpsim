@@ -1,0 +1,10 @@
+arm,budget_km,splits,sites,p50,avail,s250,wins,p_site,p_region,guided,random,twin_same_splits,guided_minus_twin_gain,guided_better_than_random_sites,p_guided_vs_random_site
+stale,0.0,22.0,17,176.6241,0.8182,0.5345,,,,,,,,,
+twin_only,0.0,22.0,17,161.2095,1.0,0.6858,,,,,,,,,
+all_update_labelled,,22.0,17,146.6592,1.0,0.7077,,,,,,,,,
+all labelled update data minus twin (gain),,,17,14.5503,,,9.0,0.4263,0.4375,,,,,,
+budget 0.5 km,0.5,22.0,17,,,,,,,159.2896,159.9616,161.2095,1.9199,8.0,0.7354
+budget 1 km,1.0,22.0,17,,,,,,,161.4825,157.8202,161.2095,-0.2731,8.0,0.6257
+budget 2 km,2.0,22.0,17,,,,,,,156.1328,154.2034,161.2095,5.0766,8.0,0.7148
+budget 4 km,4.0,22.0,17,,,,,,,151.9827,152.3972,161.2095,9.2267,11.0,0.1531
+budget 8 km,8.0,14.0,13,,,,,,,163.7265,164.1697,179.1737,15.4472,7.0,0.4131

@@ -1,0 +1,9 @@
+truth,exp,cities,gain,wins,p,recovery
+UMa truth,E1,9,6.2341,8,0.0273,0.2965
+UMa truth,E4,9,7.0641,9,0.0039,0.8582
+25 % steering-insensitive,E1,9,3.6983,6,0.1289,0.185
+25 % steering-insensitive,E4,9,4.1097,9,0.0039,0.6286
+50 % steering-insensitive,E1,9,2.6434,6,0.1289,0.1337
+50 % steering-insensitive,E4,9,3.8637,9,0.0039,0.579
+COST-231 truth,E1,9,8.5195,8,0.0078,0.31
+COST-231 truth,E4,9,8.2361,9,0.0039,0.6587

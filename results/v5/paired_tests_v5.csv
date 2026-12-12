@@ -1,0 +1,77 @@
+contrast,unit,n,mean_gain_m,median_gain_m,wins,losses,ties,p_wilcoxon,regions,region_mean_gain_m,region_wins,p_signflip_regions
+[main] E1 twin+MDT vs stale,city,12,5.5925,6.2119,10,2,0,0.0093,,,,
+[main] E1 gated policy vs stale,city,12,5.5925,6.2119,10,2,0,0.0093,,,,
+[main] E1 raw CM delta vs twin,city,12,-8.5343,-3.9207,3,9,0,0.0068,,,,
+[main] E1 whole-grid re-survey vs raw CM delta,city,12,23.5789,19.0572,12,0,0,0.0005,,,,
+[main] E1 MDT (GP) vs twin only,city,12,1.1347,0.6848,8,4,0,0.3804,,,,
+[main] E1 twin_pseudo_param vs twin+GP,city,12,-0.9126,0.1853,6,6,0,0.5693,,,,
+[main] E1 twin_pseudo_param_gp vs twin+GP,city,12,-0.3862,-0.5851,4,8,0,0.3013,,,,
+[main] E1 twin_pseudo_unet vs twin+GP,city,12,1.2026,1.2297,10,2,0,0.0093,,,,
+[main] E1 NN regen vs NN equal-budget control,city,12,6.9402,6.6311,12,0,0,0.0005,,,,
+[main] E1 NN regen vs kNN on CM delta,city,12,15.1684,11.6141,12,0,0,0.0005,,,,
+[main] E4 twin+MDT vs stale,city,12,6.8123,6.6024,12,0,0,0.0005,,,,
+[main] E4 gated policy vs stale,city,12,6.8123,6.6024,12,0,0,0.0005,,,,
+[main] E4 raw CM delta vs twin,city,12,1.1309,0.826,12,0,0,0.0005,,,,
+[main] E4 whole-grid re-survey vs raw CM delta,city,12,-0.0578,0.1034,7,5,0,0.9097,,,,
+[main] E4 NN regen vs NN equal-budget control,city,12,3.9646,3.7057,12,0,0,0.0005,,,,
+[main] E4 NN regen vs kNN on CM delta,city,12,0.454,0.9869,7,5,0,0.0923,,,,
+[mixed] E1 twin+MDT vs stale,city,12,12.6951,12.3775,10,2,0,0.0093,,,,
+[mixed] E1 gated policy vs stale,city,12,12.6951,12.3775,10,2,0,0.0093,,,,
+[mixed] E1 raw CM delta vs twin,city,12,-30.4744,-25.5967,0,12,0,0.0005,,,,
+[mixed] E1 whole-grid re-survey vs raw CM delta,city,12,72.3808,70.8754,12,0,0,0.0005,,,,
+[mixed] E1 MDT (GP) vs twin only,city,12,5.2468,3.212,9,3,0,0.021,,,,
+[mixed] E1 twin_pseudo_param vs twin+GP,city,12,-5.114,-4.0869,4,8,0,0.0425,,,,
+[mixed] E1 twin_pseudo_param_gp vs twin+GP,city,12,-1.0243,-1.4287,4,8,0,0.2334,,,,
+[mixed] E4 twin+MDT vs stale,city,12,17.5327,17.4683,12,0,0,0.0005,,,,
+[mixed] E4 gated policy vs stale,city,12,17.5327,17.4683,12,0,0,0.0005,,,,
+[mixed] E4 raw CM delta vs twin,city,12,3.9501,5.1414,11,1,0,0.0049,,,,
+[mixed] E4 whole-grid re-survey vs raw CM delta,city,12,0.3306,1.1742,7,5,0,0.3804,,,,
+"[mixed] E1 twin_pseudo vs stale, common fixes",city,12,15.6261,17.1001,10,2,0,0.0049,,,,
+"[mixed] E4 twin vs stale, common fixes",city,12,17.5327,17.4683,12,0,0,0.0005,,,,
+[E5] ISAC-triggered twin+MDT (stale fallback) vs stale,city,11,20.6115,17.2443,7,2,2,0.0195,,,,
+[drift LOO] E6az policy vs stale,city,10,14.5356,13.5842,10,0,0,0.002,,,,
+[drift LOO] E6tilt policy vs stale,city,10,1.3879,0.0,3,0,7,0.25,,,,
+[drift standard] E6az policy vs stale,city,10,14.5356,13.5842,10,0,0,0.002,,,,
+[drift standard] E6tilt policy vs stale,city,10,3.4389,3.4156,6,0,4,0.0312,,,,
+[stress UMa truth] E1 twin+MDT vs stale (stressed-truth mask),city,9,6.2341,7.3963,8,1,0,0.0273,,,,
+[stress UMa truth] E4 twin+MDT vs stale (stressed-truth mask),city,9,7.0641,6.9773,9,0,0,0.0039,,,,
+[stress 25 % steering-insensitive] E1 twin+MDT vs stale (stressed-truth mask),city,9,3.6983,4.6248,6,3,0,0.1289,,,,
+[stress 25 % steering-insensitive] E4 twin+MDT vs stale (stressed-truth mask),city,9,4.1097,4.4032,9,0,0,0.0039,,,,
+[stress 50 % steering-insensitive] E1 twin+MDT vs stale (stressed-truth mask),city,9,2.6434,3.6559,6,3,0,0.1289,,,,
+[stress 50 % steering-insensitive] E4 twin+MDT vs stale (stressed-truth mask),city,9,3.8637,3.9655,9,0,0,0.0039,,,,
+[stress COST-231 truth] E1 twin+MDT vs stale (stressed-truth mask),city,9,8.5195,9.2813,8,1,0,0.0078,,,,
+[stress COST-231 truth] E4 twin+MDT vs stale (stressed-truth mask),city,9,8.2361,8.3577,9,0,0,0.0039,,,,
+real[affected] BKM twin vs stale (PRIMARY if affected),site,17,16.6129,15.5235,10,7,0,0.0448,5.0,20.1589,4.0,0.1875
+real[affected] UMa prior vs stale,site,17,11.6816,13.6362,9,8,0,0.1594,5.0,14.383,3.0,0.25
+real[affected] BKM prior vs UMa prior (own areas),site,17,4.9312,0.4772,10,6,1,0.1928,5.0,5.7759,4.0,0.5
+real[affected] avail: BKM twin minus stale (negative = twin higher),site,17,-0.1818,-0.1584,0,17,0,0.0,,,,
+real[affected] s100: BKM twin minus stale (negative = twin higher),site,17,-0.058,-0.037,1,15,1,0.0001,,,,
+real[affected] s250: BKM twin minus stale (negative = twin higher),site,17,-0.1454,-0.1263,0,17,0,0.0,,,,
+real[all] BKM twin vs stale (PRIMARY if affected),site,19,-0.9011,0.0,7,9,3,0.9799,6.0,-1.5114,3.0,0.9375
+real[all] UMa prior vs stale,site,19,-0.3419,0.0,7,9,3,0.8603,6.0,-0.5207,3.0,0.8125
+real[all] BKM prior vs UMa prior (own areas),site,19,-0.5591,0.0,9,8,2,1.0,6.0,-0.9907,3.0,0.9375
+real[all] avail: BKM twin minus stale (negative = twin higher),site,19,-0.0598,-0.0464,0,18,1,0.0,,,,
+real[all] s100: BKM twin minus stale (negative = twin higher),site,19,-0.0158,-0.0049,3,14,2,0.0038,,,,
+real[all] s250: BKM twin minus stale (negative = twin higher),site,19,-0.0396,-0.0264,0,18,1,0.0,,,,
+real[near_db] BKM twin vs stale (PRIMARY if affected),site,19,-1.0927,-0.1952,8,10,1,0.7019,6.0,-1.492,2.0,0.8125
+real[near_db] UMa prior vs stale,site,19,-2.1575,-0.7329,7,11,1,0.1815,6.0,-2.016,2.0,0.3125
+real[near_db] BKM prior vs UMa prior (own areas),site,19,1.0648,1.1023,12,5,2,0.1202,6.0,0.524,4.0,0.4375
+real[near_db] avail: BKM twin minus stale (negative = twin higher),site,19,-0.0537,-0.0445,0,18,1,0.0,,,,
+real[near_db] s100: BKM twin minus stale (negative = twin higher),site,19,-0.0122,-0.0053,4,14,1,0.0077,,,,
+real[near_db] s250: BKM twin minus stale (negative = twin higher),site,19,-0.0335,-0.0194,1,17,1,0.0,,,,
+real[affected_near] BKM twin vs stale (PRIMARY if affected),site,17,14.2533,0.2626,9,8,0,0.1743,5.0,17.8146,4.0,0.3125
+real[affected_near] UMa prior vs stale,site,17,9.2243,7.0518,10,7,0,0.3529,5.0,13.3628,3.0,0.25
+real[affected_near] BKM prior vs UMa prior (own areas),site,17,5.029,3.1953,10,6,1,0.1928,5.0,4.4518,4.0,0.5625
+real[affected_near] avail: BKM twin minus stale (negative = twin higher),site,17,-0.1727,-0.1517,0,17,0,0.0,,,,
+real[affected_near] s100: BKM twin minus stale (negative = twin higher),site,17,-0.0588,-0.0222,0,15,2,0.0001,,,,
+real[affected_near] s250: BKM twin minus stale (negative = twin higher),site,17,-0.1463,-0.1247,0,17,0,0.0,,,,
+real[affected] bkm_twin_pseudo vs twin only,site,17,-2.5387,0.0,1,4,12,0.125,5.0,-3.7137,0.0,0.25
+real[affected] bkm_twin_pseudo_min5 vs twin only,site,17,-5.6433,0.0,2,6,9,0.1484,5.0,-8.0044,0.0,0.25
+real[affected] bkm_twin_hmm vs twin only,site,17,-2.6605,0.0,1,5,11,0.0938,5.0,-5.3713,0.0,0.25
+real[affected] bkm_twin_param vs twin only,site,17,-1.498,0.0,3,6,8,0.3594,5.0,-1.4701,1.0,0.625
+real[affected] bkm_twin_gnss10 vs twin only,site,17,-2.2382,0.0,0,3,14,0.25,5.0,-6.5657,0.0,0.25
+real[affected] bkm_twin_gnss_all vs twin only,site,17,-3.1072,0.0,1,5,11,0.0938,5.0,-4.0685,0.0,0.25
+real[affected] bkm_twin_pseudo_unet vs twin only,site,17,0.5664,0.0,2,2,13,0.625,5.0,1.201,2.0,0.5
+real[affected] fixed-grid labelled vs stale,site,17,6.8683,0.0,7,5,5,0.5186,5.0,8.7974,3.0,0.625
+real[affected] NN regen vs NN equal-budget control,site,17,9.1522,5.9733,11,6,0,0.1454,5.0,1.619,3.0,0.8125
+real[affected] kNN twin vs NN regen,site,17,105.1935,98.4014,16,1,0,0.0,5.0,74.748,4.0,0.125

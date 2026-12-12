@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+logs/
+data/
+paper/node_modules/
+paper/package*.json
+paper/spec.json
+paper/raw.docx
+paper/manuscript.docx
+paper/figs/
+results/*_quick*

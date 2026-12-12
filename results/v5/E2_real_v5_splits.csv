@@ -1,0 +1,6 @@
+region,seed,n_unlab,n_test,site_estimated,max_fit_n,stale_p50,stale_avail,resurvey_same_day_labels_p50,resurvey_same_day_labels_avail,refresh_old_only_p50,refresh_old_only_avail,new_only_prior_p50,new_only_prior_avail,new_only_pseudo_p50,new_only_pseudo_avail,new_only_param_p50,new_only_param_avail,both_p50,both_avail
+0,0,607,462,True,4,96.18,1.0,106.557,1.0,96.507,1.0,96.875,1.0,96.875,1.0,96.875,1.0,95.49,1.0
+0,1,593,496,True,3,88.543,1.0,88.231,1.0,89.371,1.0,88.543,1.0,88.543,1.0,88.543,1.0,88.51,1.0
+0,2,573,498,False,0,88.033,0.998,91.148,0.998,91.148,0.998,,,,,,,,
+0,3,599,442,True,1,87.455,0.998,93.85,1.0,86.165,0.998,88.185,1.0,88.185,1.0,88.185,1.0,88.827,1.0
+0,4,583,474,True,1,105.169,0.998,103.81,1.0,107.208,0.998,104.621,1.0,104.621,1.0,104.621,1.0,106.865,1.0
