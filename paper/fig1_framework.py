@@ -101,4 +101,7 @@ box(*GB, title="Verification gate, Eq. (12)", body="install updated DB if $\\rho
 
 for ext, kw in (("png", {"dpi": 600}), ("pdf", {}), ("eps", {})):
     fig.savefig(os.path.join(OUT, f"fig1_framework.{ext}"), **kw)
+from PIL import Image  # IEEE: flatten to RGB, no alpha channel
+png = os.path.join(OUT, "fig1_framework.png")
+Image.open(png).convert("RGB").save(png, dpi=(600, 600))
 print("saved")
