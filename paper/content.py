@@ -3,14 +3,14 @@
 Inline math in $...$ (omml.py syntax); citations [@key]; tables, figures and algorithm as blocks.
 Numbers come from results/v6/summary_v6.json, results/v6/kappa.json and the v5 summary (drift)."""
 
-TITLE = ("Coverage-Aware Update of Cellular Fingerprint Databases After Network Changes")
+TITLE = ("Coverage-Aware Fingerprint Database Update for Cellular Location-Based Services After Network Changes")
 AUTHOR = "AYMAN ELNASHAR, (Senior Member, IEEE)"
 AFFIL = "Khalifa University, Abu Dhabi, United Arab Emirates"
 CORR = "Corresponding author: Ayman Elnashar (e-mail: ayman.elnashar@ku.ac.ae)."
 
 ABSTRACT = (
-    "Networks must locate users where satellite positioning is unavailable, such as indoors, in street canyons "
-    "and in many emergency calls. Cellular fingerprinting serves this need, but its radio map goes out of date "
+    "Cellular location-based services (LBS) and emergency calls need network-side positioning where satellite "
+    "positioning is unavailable, such as indoors and in street canyons. Cellular fingerprinting serves this need, but its radio map goes out of date "
     "whenever a site is added or an antenna is re-steered, and is usually repaired by a drive test. We propose a "
     "coverage-aware fingerprint update policy (CAFU) that chooses the update for each changed cell rather than "
     "one technique everywhere. A reconfigured cell receives the commanded change in antenna gain and power; a new "
@@ -87,9 +87,9 @@ def ALG(title, lines): B.append(("alg", title, lines))
 
 # =============================================================== I
 H1("Introduction")
-Pp("Cellular operators must locate users where global navigation satellite systems (GNSS) are unavailable to "
-   "the network: indoors, in street canyons, and whenever a handset does not report its satellite fix, as in many "
-   "emergency calls. Radio-based network positioning covers these cases and lets service continue without a break between "
+Pp("Cellular operators must locate users for location-based services (LBS) and emergency calls where global navigation satellite systems (GNSS) are unavailable to "
+   "the network: indoors, in street canyons, and whenever a handset does not report its satellite fix."
+   " Radio-based network positioning covers these cases and lets service continue without a break between "
    "outdoor and indoor environments, as specified by the 3rd Generation Partnership Project (3GPP), the body that "
    "writes cellular standards [@ts38305], [@ts36305]. Fingerprint positioning is one such method. A radio "
    "map stores, for each point of a grid, the reference signal received power (RSRP) of every cell heard there. "
@@ -733,7 +733,7 @@ FOOTNOTE = [
     "Color versions of one or more of the figures in this article are available online at http://ieeexplore.ieee.org",
 ]
 
-RUNNING_HEAD = "ELNASHAR: COVERAGE-AWARE UPDATE OF CELLULAR FINGERPRINT DATABASES"
+RUNNING_HEAD = "ELNASHAR: COVERAGE-AWARE FINGERPRINT UPDATE FOR CELLULAR LOCATION-BASED SERVICES"
 AUTHOR_LINE = ("Ayman Elnashar", "Senior Member, IEEE")
 BIO = [
     ("Ayman Elnashar", "Senior Member, IEEE", " received the Ph.D. degree from the University of Birmingham, "

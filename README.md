@@ -1,7 +1,7 @@
 # cafu-fpsim: coverage-aware update of cellular fingerprint databases
 
 End-to-end simulator and evaluation pipeline for the paper
-*Coverage-Aware Update of Cellular Fingerprint Databases After Network Changes* (A. Elnashar, IEEE Access, in preparation).
+*Coverage-Aware Fingerprint Database Update for Cellular Location-Based Services After Network Changes* (A. Elnashar, IEEE J-ISPIN, submitted).
 
 The pipeline covers the simulator, the update methods, the Vienna real-data experiments, the statistics, a
 claim checker, the paper figures and the Word manuscript. One script runs everything: `run_e2e.sh`.
