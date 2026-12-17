@@ -36,7 +36,6 @@ REFS = {
     "elnainative": "A. Elnashar, M. Bin Shakar, H. Otrok, A. Mourad, S. Naser, and S. Muhaidat, \u201cAI-native 6G networks: A comprehensive survey on architecture, enabling technologies, functional capabilities, and the path to autonomous connectivity,\u201d IEEE Open J. Commun. Soc., vol. 7, pp. 14092\u201314119, 2026, doi: 10.1109/OJCOMS.2026.3742848.",
     "elncmwave": "A. Elnashar, S. Naser, E. Bahingayi, B. Alyas, S. Muhaidat, and M. Uysal, \u201cBridging mid-band and upper mid-band: A comprehensive coverage and capacity evaluation of 6G at 7 GHz cmWave versus 5G NR at 3.5 GHz,\u201d IEEE Open J. Commun. Soc., vol. 7, pp. 10404\u201310426, 2026, doi: 10.1109/OJCOMS.2026.3725774.",
     "elnisac": "A. Elnashar, M. Bin Shakar, and S. Muhaidat, \u201cIntegrated sensing and communication in 6G: A comprehensive survey of use cases, enabling technologies, standardization roadmap, and monetization frameworks,\u201d IEEE Open J. Commun. Soc., vol. 7, pp. 7898\u20137920, 2026, doi: 10.1109/OJCOMS.2026.3712109.",
-    "elnisacwp": "A. Elnashar, \u201cIntegrated sensing and communication in 6G: e&\u2019s perspective on strategic applications, monetization potential, and global roadmap,\u201d e& UAE, white paper, Jan. 2026. [Online]. Available: https://www.eand.ae/content/dam/eand/assets/docs/general/isac-6g-whitepaper.pdf",
     "bahl": "P. Bahl and V. N. Padmanabhan, “RADAR: An in-building RF-based user location and tracking system,” in Proc. IEEE INFOCOM, Tel Aviv, Israel, Mar. 2000, vol. 2, pp. 775–784.",
     "ts38305": "3GPP, “NG Radio Access Network (NG-RAN); Stage 2 functional specification of user equipment (UE) positioning in NG-RAN,” TS 38.305.",
     "ts36305": "3GPP, “Evolved Universal Terrestrial Radio Access Network (E-UTRAN); Stage 2 functional specification of user equipment (UE) positioning in E-UTRAN,” TS 36.305.",
@@ -588,7 +587,7 @@ Pp("The study has five limitations. First, the simulator's model shares the trut
    "Rule 2, which limits comparison between Tables {tab:real} and {tab:drive}. Building changes are outside the "
    "scope: an earlier test that used an oracle building footprint measured the value of a perfect building "
    "detector, not of any sensing method, and is not reported here. Integrated sensing and communication (ISAC) "
-   "in 6G could supply such environment updates from the network itself [@elnisac], [@elnisacwp].")
+   "in 6G could supply such environment updates from the network itself [@elnisac].")
 
 # =============================================================== VIII
 H1("Conclusion")
