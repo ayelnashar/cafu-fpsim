@@ -28,6 +28,7 @@ def save(fig, n):
 
 from matplotlib.patches import Rectangle
 V6 = f"{RES}/v6"
+S7 = json.load(open(f"{RES}/v7/summary_v7.json")); CN = f"cafu_k{S7['kappa0_mixed']:g}"; CO = f"cafu_k{S7['kappa0_outdoor']:g}"
 # ------------------------------------------------ Fig. 1: CAFU flow
 fig = plt.figure(figsize=(W, 3.2)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 10); ax.set_ylim(0, 9.2); ax.axis("off")
 def box(x, y, w, h, t, fc="white", fs=6.2, lw=0.7, ls="-"):
@@ -70,33 +71,32 @@ cdf_panel(axs[0], "E1", {"stale": ("Stale DB", "#7f7f7f", ":", 1.1),
                          "cm_delta": ("Raw delta everywhere", C[3], "-.", 1.0),
                          "twin": ("Model everywhere", C[0], "--", 1.0),
                          "twin_pseudo_unet": ("Model + U-Net always", C[5], (0, (5, 1.5, 1, 1.5)), 1.0),
-                         "cafu": ("CAFU (proposed)", "black", "-", 1.7),
+                         CN: ("CAFU (proposed)", "black", "-", 1.7),
                          "resurvey_full": ("Whole-grid re-survey", C[2], "-", 0.9)}, "(a) New site (E1)")
 cdf_panel(axs[1], "E4", {"stale": ("Stale DB", "#7f7f7f", ":", 1.1),
                          "twin": ("Model everywhere", C[0], "--", 1.0),
-                         "cafu": ("CAFU (proposed)", "black", "-", 1.7),
+                         CN: ("CAFU (proposed)", "black", "-", 1.7),
                          "resurvey_full": ("Whole-grid re-survey", C[2], "--", 1.0)}, "(b) Reconfiguration (E4)")
 fig.subplots_adjust(hspace=0.55)
 save(fig, "fig3_sim_cdf.png")
 
 # ------------------------------------------------ Fig. 4: gap to the best label-free policy, five simulated settings
-# (from scripts/regret_v6.py -> results/v6/regret.json; simulated data only)
-RG = json.load(open(f"{V6}/regret.json"))
-SET = RG["settings"]; XL = ["E1\n3000", "E1\n300", "E4", "E1\n3000", "E4"]
+# (from analysis_v7.py -> results/v7/summary_v7.json; simulated data only)
+SET = list(S7["sim"].keys()); XL = ["E1\n3000", "E1\n300", "E4", "E1\n3000", "E4"]
 ARMS4 = [("cm_delta", "Raw delta everywhere", C[3], "s"), ("twin", "Model everywhere", C[0], "D"),
          ("twin_pseudo", "Model + GP always", C[4], "v"), ("twin_pseudo_unet", "Model + U-Net always", C[5], "^"),
-         ("cafu", "CAFU (proposed)", "black", "o")]
-YMAX = 12.0
+         (CO, "CAFU, outdoor-tuned (never learns)", "white", "o"), (CN, "CAFU (proposed)", "black", "o")]
+YMAX = 13.0
 fig, ax = plt.subplots(figsize=(W, 2.6))
 for j, (k, lab, col, mk) in enumerate(ARMS4):
-    off = (j - 2) * 0.13
+    off = (j - 2.5) * 0.12
     for i, st in enumerate(SET):
-        v = RG["regret"][st][k]
+        v = S7["sim"][st]["gap"][k]
         if v > YMAX:
             ax.plot(i + off, YMAX - 0.45, marker=mk, ms=4.2, color=col, mec="black", mew=0.4, zorder=4)
             ax.text(i + off, YMAX - 1.25, f"{v:.0f} m (off scale)", ha="center", va="top", fontsize=5.6, rotation=90)
         else:
-            ax.plot(i + off, v, marker=mk, ms=4.2 if k != "cafu" else 4.8, color=col, mec="black", mew=0.4, zorder=4,
+            ax.plot(i + off, v, marker=mk, ms=4.2 if k != CN else 4.8, color=col, mec="black", mew=0.4, zorder=4,
                     ls="none", label=lab if i == 0 else None)
 ax.axvline(2.5, color="black", lw=0.6)
 ax.text(1.0, 1.02, "Outdoor test users", transform=ax.get_xaxis_transform(), ha="center", fontsize=7)
@@ -104,7 +104,7 @@ ax.text(3.5, 1.02, "40% indoor test users", transform=ax.get_xaxis_transform(), 
 ax.set_xticks(range(len(SET))); ax.set_xticklabels(XL, fontsize=7); ax.tick_params(axis="x", which="both", top=False)
 ax.set_xlim(-0.5, len(SET) - 0.5); ax.set_ylim(-0.4, YMAX)
 ax.set_ylabel("Gap to best label-free policy (m)")
-ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), fontsize=6.2, ncol=3, handletextpad=0.3, borderpad=0.35, labelspacing=0.3, columnspacing=0.8)
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), fontsize=6.2, ncol=2, handletextpad=0.3, borderpad=0.35, labelspacing=0.3, columnspacing=0.8)
 save(fig, "fig4_sim_regret.png")
 
 # ------------------------------------------------ learning gain vs coverage
@@ -115,6 +115,8 @@ for src, mk, col, lab in (("sim_dev", "o", C[0], "Simulated, development"), ("si
     q = kg[(kg.source == src) & np.isfinite(kg.gain_learning_m)]
     ax.scatter(q.kappa, -q.gain_learning_m, s=10, marker=mk, color=col, edgecolors="black", linewidths=0.3, label=lab, zorder=3)
 ax.axhline(0, color="black", lw=0.6)
+ax.axvline(S7["kappa0_mixed"], color="black", lw=0.7, ls="--")
+ax.text(S7["kappa0_mixed"] + 0.02, 0.95, f"$\\kappa_0 = {S7['kappa0_mixed']:g}$", transform=ax.get_xaxis_transform(), fontsize=6.5, va="top")
 ax.set_xlabel("Mean MDT coverage $\\kappa$ of the new cells"); ax.set_ylabel("Error change from learning (m)")
 ax.set_xlim(-0.03, 1.03); ax.legend(loc="lower right", fontsize=6.3)
 save(fig, "fig7_kappa_gain.png")

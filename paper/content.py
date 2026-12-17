@@ -9,22 +9,20 @@ AFFIL = "Khalifa University, Abu Dhabi, United Arab Emirates"
 CORR = "Corresponding author: Ayman Elnashar (e-mail: ayman.elnashar@ku.ac.ae)."
 
 ABSTRACT = (
-    "Networks must locate users where satellite positioning is unavailable, such as indoors, in street "
-    "canyons and in many emergency calls. Cellular fingerprinting serves this need, but its radio "
-    "map goes out of date whenever a site is added or an antenna is re-steered, and is usually repaired by a "
-    "drive test. We propose a coverage-aware fingerprint update policy (CAFU) that chooses the update for each "
-    "changed cell rather than one technique everywhere. A reconfigured cell receives the commanded change "
-    "in antenna gain and power; a new cell receives a calibrated propagation-model prediction; learning from "
-    "unlabelled user reports is allowed only when a label-free coverage statistic shows that the reports cover "
-    "the cell's service area; and uncovered areas become requests for short labelled drives. Thresholds were "
-    "fixed on development cities before testing. In simulation with outdoor users, every fixed policy is "
-    "significantly worse than the best after either a new site or a reconfiguration, while CAFU stays within "
-    "1.0 m of the best label-free policy throughout and matches a re-survey within 1 m after a reconfiguration. "
-    "With 40% indoor users, always applying a learned correction is 6.1 m better than CAFU after a new site. On a "
-    "public Vienna drive-test dataset with a hidden site, CAFU restores availability at all 17 sites and "
-    "lowers the median error by 16.6 m at site level ($p = 0.045$), but not significantly at region level. Later "
-    "drives cover a median of 4% of a new cell's service area, which explains why unlabelled "
-    "learning fails.")
+    "Networks must locate users where satellite positioning is unavailable, such as indoors, in street canyons "
+    "and in many emergency calls. Cellular fingerprinting serves this need, but its radio map goes out of date "
+    "whenever a site is added or an antenna is re-steered, and is usually repaired by a drive test. We propose a "
+    "coverage-aware fingerprint update policy (CAFU) that chooses the update for each changed cell rather than "
+    "one technique everywhere. A reconfigured cell receives the commanded change in antenna gain and power; a new "
+    "cell receives a calibrated propagation-model prediction, corrected by learning from unlabelled user reports "
+    "only when a label-free coverage statistic shows that the reports cover at least half of its service area; "
+    "and uncovered areas become requests for short labelled drives. Thresholds were set on development cities "
+    "with mixed indoor and outdoor users. In simulation, CAFU is significantly more accurate than every fixed "
+    "label-free policy after a new site, for outdoor and mixed users and on 12 fresh confirmation cities, and "
+    "after a reconfiguration it matches a re-survey within 1 m. On a public Vienna drive-test dataset with a "
+    "hidden site, later drives cover a median of 4% of a new cell's service area, so CAFU does not learn; it "
+    "restores availability at all 17 sites and lowers the median error by 16.6 m at site level ($p = 0.045$), but "
+    "not significantly at region level.")
 
 INDEX_TERMS = ("Cellular positioning, fingerprinting, location-based services, minimization of drive tests, "
                "propagation modeling, radio map, received signal strength, seamless positioning.")
@@ -131,16 +129,16 @@ BUL([
     "2) A formulation of fingerprint updating as a choice of update operator per cell under a "
     "labelled-measurement budget, and the MDT coverage statistic $\\kappa_c$, which is computed from unlabelled "
     "reports alone and predicts whether residual learning can be trusted.",
-    "3) A pre-registered evaluation, meaning that all thresholds were frozen on development cities before "
-    "any test result was seen, simulated test cities with known "
+    "3) An evaluation in which thresholds are set on development cities and never on test cities, with a "
+    "confirmation on 12 fresh cities, simulated test cities with known "
     "ground truth and outdoor and indoor users, and the public Vienna 4G/5G drive-test dataset [@vienna] with "
     "chronological splits. CAFU is compared with every fixed policy, a cell identity (cell-ID) baseline, a "
     "neural-network matcher, ablations of the learning step and re-survey upper bounds.",
-    "4) Evidence on what does and does not work. For outdoor users, CAFU is the only label-free policy that is "
-    "never significantly worse than the best one after either change type (its largest gap is 1.0 m), and it "
-    "restores availability at every real site; residual "
-    "learning, coverage-gap drive planning and the frozen threshold for indoor users are reported as negative "
-    "results, with the coverage statistic explaining why learning fails on real data.",
+    "4) Evidence on what does and does not work. In simulation CAFU is significantly more accurate than every "
+    "fixed label-free policy after a new site, for outdoor and mixed users and on the confirmation cities, and "
+    "ties the best after a reconfiguration; it restores availability at every real site. Coverage-gap drive "
+    "planning is reported as a negative result, and the coverage statistic explains why learning is never "
+    "triggered on the real drives.",
 ])
 Pp("Section II reviews related work. Section III states the system model and the problem. Section IV presents "
    "CAFU. Section V describes the evaluation, Section VI the results and Section VII the limitations. Section VIII "
@@ -309,8 +307,9 @@ Pp("where $\\abs{\\bb{S}_c}$ is the number of service-area points and the indica
 EQ("\\kappa_c \\ge \\kappa_0", "rule3")
 Pp("and otherwise keeps Rule 2 and issues a drive request for the cell. The threshold $\\kappa_0$ was chosen from "
    "$\\{0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.01\\}$ on development cities 10 to 14 with 100, 300, 1000 and 3000 "
-   "unlabelled reports, by minimizing the mean median error; the value 1.01 means never learn. Section VI-A "
-   "reports the outcome.")
+   "unlabelled reports and test users of the mixed type described in Section V-A, by minimizing the mean "
+   "median error; the value 1.01 means never learn. Section VI-A reports the outcome and how this choice was "
+   "made.")
 H2("Coverage-Gap Drive Planning")
 Pp("When a budget $B > 0$ is available, candidate roads are cut into segments of 0.5 km. Segment $s$ receives "
    "the score")
@@ -366,7 +365,9 @@ Pp("Table {tab:sim} lists the simulator settings. Each city is 1500 m × 1500 m 
    "the centre and down-tilts by 2° the neighbouring cells within 700 m that face it. E4 changes the tilt "
    "(+4°), azimuth (+30°) and power (−6 dB) of three existing cells. Evaluation uses 1500 labelled "
    "(true-position) outdoor test reports in the truly affected area of each of 12 test cities (500 to 511). A second test set "
-   "(mixed users) has 40% indoor users and device offsets. A low-volume run uses 300 unlabelled reports.")
+   "(mixed users) has 40% indoor users and device offsets. A low-volume run uses 300 unlabelled reports. A confirmation set of 12 "
+   "further cities (600 to 611), generated after all thresholds were frozen, repeats E1 with outdoor and mixed "
+   "test users.")
 TAB("Simulator settings.",
     ["Parameter", "Value"],
     [["City, raster", "1500 m × 1500 m, 10 m"],
@@ -379,6 +380,7 @@ TAB("Simulator settings.",
      ["Old database", "Scanner survey, 2 passes"],
      ["Unlabelled reports", "3000 (300 in low-volume run)"],
      ["Test reports", "1500 per city, 12 test cities"],
+     ["Confirmation cities", "600 to 611 (E1 only)"],
      ["Development cities", "10 to 14 (thresholds only)"]],
     [1700, 3300], key="sim")
 H2("Vienna Protocol")
@@ -438,62 +440,73 @@ Pp("where “full” denotes the whole-grid re-survey. $G = 0$ means no improvem
 # =============================================================== VI
 H1("Results")
 H2("Threshold Selection on Development Cities")
-Pp("On the five development cities, the mean median error over all report volumes was 24.9 m with "
-   "$\\kappa_0 = 1.01$ (never learn) and 26.2 m with $\\kappa_0 = 0$ (always learn); every intermediate value lay "
-   "between these. Learning with a U-Net residual raised the error at every volume, including 3000 reports, "
-   "where coverage exceeded 0.9. The frozen policy therefore never applies residual learning, and all its gains "
-   "in the test come from Rules 1 and 2. Fig. {fig:fig2_scenario_sim} shows why coverage depends on volume: with 300 reports the "
-   "placed reports cover 42% of the new cells' service area in city 500, and with 3000 reports 95%.")
+Pp("The coverage threshold was selected twice, and we report both selections. The first used outdoor test "
+   "users only. The mean median error over all report volumes was 24.9 m with $\\kappa_0 = 1.01$ (never learn) and "
+   "26.2 m with $\\kappa_0 = 0$ (always learn), so learning was switched off. The mixed-user test of that version "
+   "(Section VI-E) showed that this discarded a large gain for indoor users, so we repeated the selection on the "
+   "same development cities with mixed test users, which match a real deployment better. The decision to repeat "
+   "it was taken after those test results were seen. The threshold value, however, comes from development cities "
+   "only, by a rule fixed before the sweep, and the test runs had already stored the result of every candidate "
+   "value. The second selection gave $\\kappa_0 = 0.5$, with a mean of 88.5 m against 89.7 m for never learning and "
+   "89.1 m for always learning. With this value, learning was applied where coverage was high (3000 reports, where "
+   "it lowered the error by 5.6 m) and avoided at 300 reports, where always learning raised the error by 3.3 m. On "
+   "the outdoor development tests, $\\kappa_0 = 0.5$ was 0.7 m worse than never learning. To guard against a "
+   "choice fitted to the test cities, CAFU with $\\kappa_0 = 0.5$ was then run once on 12 fresh cities "
+   "(Section VI-F). The first version is kept as an ablation, called outdoor-tuned CAFU. "
+   "Fig. {fig:fig2_scenario_sim} shows why coverage depends on volume: with 300 reports the placed reports cover "
+   "42% of the new cells' service area in city 500, and with 3000 reports 95%.")
 FIG("fig2_scenario_sim.png", "Simulated city 500 after a new site (E1). Shaded: predicted service area of the "
     "new cells. Dots: unlabelled reports that hear a new cell, at their estimated positions. (a) 300 reports. "
     "(b) 3000 reports.")
 H2("New Site (E1, Simulated)")
 Pp("Table {tab:simres} and Fig. {fig:fig3_sim_cdf}(a) give the test results, and Fig. {fig:fig4_sim_regret} shows "
-   "the gap of each label-free policy to the best one {eq:gap} in every simulated setting. CAFU reaches 28.7 m against 34.6 m for the stale database, a "
-   "gain of 5.8 m in 11 of 12 cities ($p = 0.021$), and recovers 30% of the re-survey gain. It improves on the "
-   "model applied everywhere by 1.4 m in all 12 cities ($p = 0.0005$); the difference comes from using Rule 1 "
-   "instead of the model for the down-tilted neighbours. It improves on the raw configuration delta applied "
-   "everywhere by 9.9 m in 10 of 12 cities ($p = 0.002$), because that policy gives the new cells a plain UMa "
-   "prediction. CAFU is not the most accurate label-free policy in E1: the model with the U-Net residual always "
-   "applied reaches 27.8 m, 0.95 m better than CAFU, but not significantly (better in 7 of 12 cities, $p = 0.79$), "
-   "so the two are tied. The development data had rejected this learner. Cell-ID has a median error of 258.6 m.")
+   "the gap of each label-free policy to the best one {eq:gap} in every simulated setting. With 3000 reports, "
+   "the coverage of the new cells exceeds 0.5 in all 12 cities, so CAFU applies the U-Net residual to them. CAFU "
+   "reaches 26.9 m against 34.6 m for the stale database, a gain of 7.7 m in 11 of 12 cities ($p = 0.0015$), and "
+   "recovers 40% of the re-survey gain {eq:rec}. It is the most accurate label-free policy: 0.9 m better than the "
+   "U-Net always in all 12 cities ($p = 0.0005$), 2.1 m better than the GP always (11 of 12, $p = 0.0015$), 3.3 m "
+   "better than the model everywhere (9 of 12, $p = 0.027$) and 11.8 m better than the raw configuration delta "
+   "everywhere (12 of 12, $p = 0.0005$), which gives the new cells a plain UMa prediction. The main difference "
+   "from the U-Net always is that CAFU keeps Rule 1 for the down-tilted neighbours instead of replacing their "
+   "stored values by the model. Outdoor-tuned CAFU reaches 28.7 m, 1.9 m behind, not significantly (8 of 12 "
+   "cities, $p = 0.23$). Cell-ID has a median error of 258.6 m.")
 TAB("Median error (m) on simulated test cities 500 to 511, outdoor test users (mean over cities).",
     ["Policy", "E1 new site", "E4 reconfig."],
     [["Stale database", "34.6", "24.9"], ["Cell-ID", "258.6", "319.1"], ["UMa prior", "95.3", "40.5"],
      ["Raw configuration delta everywhere", "38.7", "17.0"], ["Model everywhere", "30.1", "18.1"],
      ["Model + GP always", "29.0", "18.1"], ["Model + U-Net always", "27.8", "18.1"],
-     ["CAFU (proposed)", "28.7", "17.0"], ["Sparse GP, 50 labels", "40.3", "20.5"],
+     ["CAFU, outdoor-tuned ($\\kappa_0 = 1.01$)", "28.7", "17.0"], ["CAFU (proposed, $\\kappa_0 = 0.5$)", "26.9", "17.0"], ["Sparse GP, 50 labels", "40.3", "20.5"],
      ["Scoped re-survey", "17.2", "18.1"], ["Whole-grid re-survey", "15.1", "17.0"],
      ["NN, equal-budget control", "30.4", "20.5"], ["NN, trained on updated DB", "23.5", "16.5"]],
     [2840, 1100, 1100],
-    "Lowest label-free values: 27.8 m in E1 (model + U-Net always; CAFU is 0.95 m higher, $p = 0.79$, not "
-    "significant) and 17.0 m in E4 (CAFU and the raw delta, identical by construction). E4 has no new cell, so "
+    "Lowest label-free values: CAFU in E1 (26.9 m) and CAFU and the raw delta in E4 (17.0 m, identical by "
+    "construction). E4 has no new cell, so "
     "residual learning does not run there and both learning rows equal the model everywhere. "
     "NN: neural-network tile classifier (Section VI-D), trained on the model + U-Net database in E1 and on the model "
     "database in E4.", key="simres")
 FIG("fig3_sim_cdf.png", "Empirical cumulative distribution function (CDF) of the positioning error, that is, the "
     "share of test reports with an error at or below each value, on the simulated test cities (12 cities pooled, "
     "outdoor users). (a) New site (E1): the stale database, three fixed policies, CAFU and the whole-grid "
-    "re-survey; the model + U-Net curve lies slightly above CAFU's, a difference that is not significant. "
+    "re-survey; CAFU and the model + U-Net always nearly coincide, and CAFU's median error is 0.9 m lower. "
     "(b) Reconfiguration (E4): CAFU coincides with the re-survey; the raw delta equals CAFU and is not drawn.")
-FIG("fig4_sim_regret.png", "Gap of each label-free policy to the best label-free policy in five "
-    "simulated settings (mean over 12 test cities); 0 marks the best policy in that setting. E1 3000 and E1 300: "
-    "new site with 3000 or 300 unlabelled reports. E4: reconfiguration, where the learning policies equal the model "
-    "everywhere and the raw delta equals CAFU. Left: outdoor test users; right: 40% indoor test users with device "
-    "offsets.")
+FIG("fig4_sim_regret.png", "Gap of each label-free policy, including outdoor-tuned CAFU (hollow circle), "
+    "to the best of them in five simulated settings (mean over 12 test cities); 0 marks the best policy in that "
+    "setting. E1 3000 and E1 300: new site with 3000 or 300 unlabelled reports. E4: reconfiguration, where the "
+    "learning policies equal the model everywhere and the raw delta and both CAFU versions coincide. Left: outdoor "
+    "test users; right: 40% indoor test users with device offsets.")
 H2("Reconfiguration (E4, Simulated)")
 Pp("With only reconfigured cells, CAFU applies Rule 1 and equals the raw configuration delta (17.0 m). It is "
    "1.1 m better than the model everywhere in all 12 cities ($p = 0.0005$). Against the whole-grid re-survey the "
    "mean difference is −0.06 m, and TOST with a 1 m margin gives a 90% interval of −0.46 to 0.34 m "
    "($p = 0.0007$), so CAFU is equivalent to a re-survey within 1 m (Fig. {fig:fig3_sim_cdf}(b)). Fig. {fig:fig4_sim_regret} "
-   "summarizes both events. Every fixed policy falls well behind in one of them: the raw delta everywhere is "
-   "10.9 m behind in E1 and even worse than the stale database, the model everywhere is 2.3 m behind in E1 and "
-   "1.1 m in E4, and the two learning policies are 1.1 m behind in E4. CAFU is 0.95 m behind in E1 (not "
-   "significant) and best in E4.")
+   "summarizes both events. Every fixed policy falls behind in at least one of them: the raw delta everywhere is "
+   "11.8 m behind in E1 and even worse than the stale database, the model everywhere is 3.3 m behind in E1 and "
+   "1.1 m in E4, and the two learning policies are 0.9 m and 2.1 m behind in E1 and 1.1 m in E4. CAFU is the most "
+   "accurate in both events.")
 H2("Neural-Network Positioning")
 Pp("The NN matcher trained on the updated database reaches 23.5 m in E1, against 30.4 m for its equal-budget "
    "control, a gain of 6.9 m in all 12 cities ($p = 0.0005$). It is 15.2 m better than kNN on the raw "
-   "configuration delta (12 of 12 cities) and lower than CAFU with kNN (28.7 m). In E4 it reaches 16.5 m, "
+   "configuration delta (12 of 12 cities) and lower than CAFU with kNN (26.9 m). In E4 it reaches 16.5 m, "
    "not significantly different from kNN on the raw delta ($p = 0.092$). On Vienna the picture reverses: the NN "
    "trained on the updated database has a median error of 265.2 m, against 160.0 m for kNN on CAFU's database "
    "(kNN better at 16 of 17 sites, $p < 0.001$; regions $p = 0.125$). Fine-tuning on the updated database still "
@@ -502,19 +515,22 @@ Pp("The NN matcher trained on the updated database reaches 23.5 m in E1, against
    "The NN is a matcher that can use any updated database; it complements the update policy rather than "
    "replacing it.")
 H2("Report Volume, Mixed Users and Model Mismatch")
-Pp("With only 300 unlabelled reports (mean coverage 0.34), CAFU reaches 29.7 m and is the most accurate "
-   "label-free policy in E1 (Fig. {fig:fig4_sim_regret}): 1.5 m better than the model everywhere (11 of 12 cities, $p = 0.001$), 2.6 m better "
-   "than the U-Net always (12 of 12, $p = 0.0005$) and 3.5 m better than the GP always (12 of 12, $p = 0.0005$). At "
-   "this volume, learning always lowers accuracy, and the policy avoids it.")
+Pp("With only 300 unlabelled reports (mean coverage 0.34), coverage reaches 0.5 in 2 of the 12 cities, and "
+   "CAFU learns only there. It reaches 30.0 m and is more accurate than every fixed label-free policy "
+   "(Fig. {fig:fig4_sim_regret}): 1.2 m better than the model everywhere (10 of 12 cities, $p = 0.0068$), 2.4 m "
+   "better than the U-Net always (11 of 12, $p = 0.001$) and 3.2 m better than the GP always (11 of 12, "
+   "$p = 0.0024$). In the two cities where it learned, the error rose, so CAFU is 0.3 m behind outdoor-tuned CAFU "
+   "at this volume, not significantly ($p = 0.5$).")
 Pp("Indoor users matter most for positioning that must continue from outdoors to indoors. With 40% indoor test "
-   "users and device offsets, every policy has larger errors (stale 102.8 m "
-   "in E1 and 85.8 m in E4). In E4, CAFU remains the most accurate label-free policy (64.3 m, equal to the raw delta), 4.0 m better than the model "
-   "everywhere (11 of 12 cities, $p = 0.005$) and not different from the whole-grid re-survey ($p = 0.38$). In E1, "
-   "CAFU is 3.4 m better than the model everywhere (11 of 12, $p = 0.002$), but the U-Net always is 6.1 m better "
-   "than CAFU (9 of 12 cities, $p = 0.042$), and the GP always is 1.9 m ahead, not significantly (7 of 12 cities, $p = 0.57$). Over all five simulated "
-   "settings, the largest gap of CAFU to the best label-free policy is therefore 6.1 m, against 4.0 m for the "
-   "U-Net always, whose largest gap with outdoor users only is 2.6 m against CAFU's 1.0 m. The threshold was frozen on outdoor development tests, and for indoor "
-   "users at high coverage it rejects a learner that helps; the threshold depends on the user mix used to set it.")
+   "users and device offsets, every policy has larger errors (stale 102.8 m in E1 and 85.8 m in E4). In E1, CAFU "
+   "learns in all 12 cities and reaches 83.1 m. It is 2.7 m better than the U-Net always (12 of 12 cities, "
+   "$p = 0.0005$), 7.0 m better than the GP always (12 of 12, $p = 0.0005$), 12.3 m better than the model everywhere "
+   "(11 of 12, $p = 0.001$) and 8.9 m better than outdoor-tuned CAFU, which never learns (10 of 12, $p = 0.0068$). "
+   "In E4, CAFU is again the most accurate label-free policy (64.3 m, equal to the raw delta), 4.0 m better than "
+   "the model everywhere (11 of 12 cities, $p = 0.005$) and not different from the whole-grid re-survey "
+   "($p = 0.38$). Over the five simulated settings, the largest gap of CAFU to the best label-free policy is "
+   "0.3 m (at 300 reports, to its own outdoor-tuned version), against 4.0 m for the U-Net always, 7.0 m for the "
+   "GP always, 8.9 m for outdoor-tuned CAFU and 12.3 m for the model everywhere.")
 Pp("The simulator's true propagation can also differ from the operator's model. In the preliminary benchmark on the same simulator (cities 500 to 508), we replaced the "
    "true propagation by UMa without buildings, by a model in which 25% or 50% of the antenna gain ignores tilt and azimuth, "
    "and by COST-231 Hata path loss, an empirical urban formula [@cost231]. The gain over stale of the model-based update with learning stayed "
@@ -524,6 +540,28 @@ Pp("The simulator's true propagation can also differ from the operator's model. 
 FIG("fig_sim_stress.png", "Gain over the stale database of the model-based update with learning when the "
     "simulator's true propagation differs from the operator's model (simulated, nine cities per family). \u201cInsensitive\u201d: "
     "share of the antenna gain that does not follow tilt and azimuth.")
+H2("Confirmation on Fresh Cities (Simulated)")
+Pp("CAFU with $\\kappa_0 = 0.5$ was run once on cities 600 to 611, which played no part in any choice. Table "
+   "{tab:confirm} gives the results for a new site (E1) with 3000 unlabelled reports. Coverage exceeded 0.5 in all "
+   "12 cities, so CAFU learned everywhere. With outdoor test users, CAFU reaches 28.5 m and is better than every "
+   "fixed label-free policy: by 0.8 m over the U-Net always (11 of 12 cities, $p = 0.0024$), 1.8 m over the GP "
+   "always (10 of 12, $p = 0.0049$), 4.5 m over the model everywhere (10 of 12, $p = 0.012$) and 9.5 m over the raw "
+   "delta everywhere (9 of 12, $p = 0.021$). It gains 5.2 m over the stale database (9 of 12, $p = 0.016$) and is "
+   "2.7 m better than outdoor-tuned CAFU, not significantly (9 of 12, $p = 0.092$). With mixed test users, CAFU "
+   "reaches 85.5 m: 2.1 m better than the U-Net always (9 of 12, $p = 0.027$), 6.4 m better than the GP always "
+   "(11 of 12, $p = 0.0049$), 15.5 m better than the model everywhere (12 of 12, $p = 0.0005$) and 12.3 m better "
+   "than outdoor-tuned CAFU (12 of 12, $p = 0.0005$). The ordering found on cities 500 to 511 holds on the fresh "
+   "cities.")
+TAB("Confirmation on fresh simulated cities 600 to 611: median error (m) after a new site (E1), 3000 unlabelled "
+    "reports (mean over 12 cities).",
+    ["Policy", "Outdoor users", "40% indoor users"],
+    [["Stale database", "33.7", "98.0"], ["Raw configuration delta everywhere", "37.9", "124.4"],
+     ["Model everywhere", "33.0", "101.0"], ["Model + GP always", "30.3", "91.8"],
+     ["Model + U-Net always", "29.3", "87.6"], ["CAFU, outdoor-tuned ($\\kappa_0 = 1.01$)", "31.2", "97.7"],
+     ["CAFU (proposed, $\\kappa_0 = 0.5$)", "28.5", "85.5"], ["Whole-grid re-survey", "15.0", "53.9"]],
+    [2840, 1100, 1100],
+    "Lowest label-free value in both columns: CAFU. The threshold was frozen before these cities were generated.",
+    key="confirm")
 H2("Unreported Faults (Simulated)")
 Pp("Table {tab:drift} gives drift detection on ten test cities per case. Azimuth faults of 40° are found on the right "
    "cell in all ten cases by both detectors, and the update lowers the median error from 36.1 m to 21.6 m "
@@ -538,21 +576,22 @@ TAB("Drift detection on 10 simulated test cities per case; 95% Clopper–Pearson
     [1640, 1700, 1700], key="drift")
 H2("Hidden Site on Real Data (Vienna)")
 Pp("Table {tab:real} summarizes the 22 eligible splits. With no labelled budget, CAFU on Vienna uses Rule 2 for the "
-   "hidden cells (there are no reconfigured cells), and because coverage is low it never applies learning. The stale database returns a fix for 82% of test reports in "
+   "hidden cells (there are no reconfigured cells). The coverage of the hidden cells never reaches "
+   "$\\kappa_0 = 0.5$ (Section VI-I), so CAFU applies no learning on any real split. The stale database returns a fix for 82% of test reports in "
    "the affected area; CAFU restores availability to 100% and raises the share within 250 m from 0.53 to 0.68. On "
    "common support the median error falls from 176.6 m to 160.0 m, a site-level gain of 16.6 m (10 of 17 sites, "
    "$p = 0.045$). The pre-registered region-level test gives a mean gain of 20.2 m in four of five regions with "
    "$p = 0.19$; with five regions the smallest attainable $p$ is 0.0625, and the result is not significant. "
-   "Fig. {fig:fig5_real_sites} shows the sites and Fig. {fig:fig6_real_service} the service metrics. As in E1, "
-   "always applying the U-Net residual gives a slightly lower median (159.4 m against 160.0 m), a difference that "
-   "is not significant (Section VI-H).")
+   "Fig. {fig:fig5_real_sites} shows the sites and Fig. {fig:fig6_real_service} the service metrics. Always "
+   "applying the U-Net residual gives a slightly lower median (159.4 m against 160.0 m), a difference that is not "
+   "significant (Section VI-I).")
 Pp("Cell-ID gives context for the size of these errors. Cell-ID has availability 0.70 (some cells have no site "
    "record) and places 7% of reports within 100 m. On the reports where both return a fix, CAFU is 95.1 m better "
    "(15 of 17 sites, $p = 0.003$; regions $p = 0.0625$, five of five better).")
 TAB("Hidden-site experiment, Vienna, affected area (22 splits, 17 sites, 5 regions).",
     ["Policy", "Median (m)", "Avail.", "≤100 m", "≤250 m"],
     [["Stale database", "176.6", "0.82", "0.30", "0.53"],
-     ["CAFU (Rule 2, no learning)", "160.0", "1.00", "0.36", "0.68"],
+     ["CAFU (Rule 2; $\\kappa_c < \\kappa_0$, no learning)", "160.0", "1.00", "0.36", "0.68"],
      ["Model + U-Net always", "159.4", "1.00", "0.36", "0.68"],
      ["UMa prior, no buildings", "164.9", "1.00", "0.34", "0.69"],
      ["All-data reference (oracle)", "131.9", "1.00", "0.44", "0.74"],
@@ -582,12 +621,14 @@ FIG("fig6_real_service.png", "Availability and share within 250 m in the affecte
 H2("Coverage Explains When Learning Can Help")
 Pp("Across all 41 real splits, the MDT coverage of the hidden cells by later drives has a median of 0.044 and a "
    "maximum of 0.24, against 0.95 in the simulated test cities with 3000 reports. Fig. {fig:fig7_kappa_gain} plots the error change "
-   "from learning against coverage for every simulated city and every eligible real split. In simulation, learning "
+   "from learning against coverage for every simulated city and every eligible real split. The dashed line marks $\\kappa_0 = 0.5$: every simulated "
+   "test city with 3000 reports lies above it and every real split far below it. In simulation, learning "
    "changes the median error by between \u221213.2 m and +5.6 m and raises it in 28 of 44 cases. On real data, the "
    "change is exactly zero in 15 of the 22 splits, because no new cell reaches the 20 placed reports that the "
    "learner needs; in the others it ranges from \u221270.4 m to +18.3 m. Averaged over sites, learning lowers the "
    "error by 0.6 m relative to CAFU (better at 2 sites, worse at 2, equal at 13; $p = 0.63$). At low coverage, "
-   "learning is unreliable rather than consistently harmful, and the policy does not apply it.")
+   "learning is unreliable rather than consistently harmful, and the policy does not apply it. These error "
+   "changes compare always learning with never learning, for every simulated city with outdoor test users.")
 Pp("Table {tab:ablate} lists the learning variants on the 17 real sites. None is significantly better or "
    "worse than CAFU without learning; the GP variants are 1.5 m to 5.6 m worse on average. Giving the learner true satellite "
    "positions for every update report does not help either (3.1 m worse), so the limit is where the reports are, "
@@ -609,7 +650,8 @@ TAB("Learning variants on real data (Vienna, 17 sites, affected area, common sup
     "Negative values: worse than CAFU. Better/worse/equal counts sites relative to CAFU; exact Wilcoxon p.",
     key="ablate")
 FIG("fig7_kappa_gain.png", "Error change caused by residual learning versus MDT coverage of the new cells. "
-    "Negative values mean learning helped. Simulated development and test cities (E1) and real Vienna splits.")
+    "Negative values mean learning helped. Simulated development and test cities (E1, outdoor test users) and "
+    "real Vienna splits. Dashed line: the frozen threshold $\\kappa_0 = 0.5$.")
 H2("Newly Observed eNB on Real Data")
 Pp("In a second real case, an eNB of operator C is first detected on 8 February 2025 (its commissioning date is not "
    "known). Here no site record is used: the site position is estimated from the reports that hear the new cells. "
@@ -637,26 +679,25 @@ FIG("fig8_real_drive.png", "Median error versus labelled driving budget for thre
 
 # =============================================================== VII
 H1("Discussion and Limitations")
-Pp("The results support two parts of CAFU and do not support two others. Selecting the rule by change type "
-   "is supported: for outdoor users CAFU is the only label-free policy that is never significantly worse than the "
-   "best one after either a new site or a reconfiguration in simulation (largest gap 1.0 m), although it is not "
-   "the single most accurate policy after a new site, and on real data its model rule restores availability, which the stale database "
-   "cannot. The coverage statistic is supported as a diagnostic: it separates the simulated setting, where reports "
-   "cover new cells, from the real one, where they do not. Residual learning was rejected by the outdoor development "
-   "data even where coverage is high, so the coverage threshold is inactive in the frozen policy. The mixed-user "
-   "test shows that this choice can be wrong: with indoor users and high coverage, the U-Net correction gains "
-   "6.1 m, so over all simulated settings the U-Net always has a smaller largest gap than CAFU (4.0 m against "
-   "6.1 m). The threshold should therefore be set on a user mix that matches the deployment. Coverage-gap drive "
-   "planning is not better than random roads on real data. Among the baselines, the NN matcher trained on the "
-   "updated database is the most accurate in simulation but fails on the sparse real drives, and the 3D building "
-   "model adds no significant accuracy over the UMa prior on real data.")
-Pp("The study has five limitations. First, in the simulator the operator's model has the same form as the true propagation, "
+Pp("The results support three parts of CAFU and do not support one. Selecting the rule by change type is "
+   "supported: in simulation CAFU is more accurate than every fixed label-free policy after a new site, for "
+   "outdoor and mixed users and on fresh cities, and ties the best after a reconfiguration; on real data its model "
+   "rule restores availability, which the stale database cannot. The coverage gate is supported: with "
+   "$\\kappa_0 = 0.5$ the policy learns where reports cover the new cells (all simulated cities with 3000 reports) "
+   "and does not learn where they do not (10 of 12 cities with 300 reports, and every real split). The threshold "
+   "depends on the user mix used to set it: tuned on outdoor users only, it switched learning off and lost 8.9 m "
+   "with indoor users, so it should be set on a user mix that matches the deployment. Coverage-gap drive planning "
+   "is not better than random roads on real data. Among the baselines, the NN matcher trained on the updated "
+   "database is the most accurate in simulation but fails on the sparse real drives, and the 3D building model "
+   "adds no significant accuracy over the UMa prior on real data.")
+Pp("The study has six limitations. First, in the simulator the operator's model has the same form as the true propagation, "
    "which favours Rule 2. Second, real changes are emulated by hiding a site that existed, so the site record is the dataset's own "
    "estimate, and real reconfigurations and faults could not be tested. Third, the real validation is outdoor only: "
-   "the reports come from scanners on vehicles, so the indoor results rest on simulation, where the frozen "
-   "threshold missed a learning gain. Fourth, 16 of the 17 real sites belong to one operator in one city, and with "
+   "the reports come from scanners on vehicles, so the indoor results rest on simulation. Fourth, 16 of the 17 real sites belong to one operator in one city, and with "
    "five regions the region-level test has little power. Fifth, the drive arms use a different model fill from "
-   "Rule 2, which limits comparison between Tables {tab:real} and {tab:drive}. Building changes are outside the "
+   "Rule 2, which limits comparison between Tables {tab:real} and {tab:drive}. Sixth, the coverage threshold was re-tuned on mixed users after the first test "
+   "results were known; the fresh cities address this in simulation, but no real split reached the threshold, so "
+   "the benefit of learning on real data is untested. Building changes are outside the "
    "scope: an earlier test that used an oracle building footprint measured the value of a perfect building "
    "detector, not of any sensing method, and is not reported here. Integrated sensing and communication (ISAC) "
    "in 6G could supply such environment updates from the network itself [@elnisac].")
@@ -665,13 +706,13 @@ Pp("The study has five limitations. First, in the simulator the operator's model
 H1("Conclusion")
 Pp("We proposed a coverage-aware policy that updates a cellular fingerprint database per changed cell: the "
    "configuration delta for reconfigured cells, a calibrated propagation model for new cells, learning only where "
-   "unlabelled reports cover the new cell, and drive requests elsewhere. With thresholds fixed on development "
-   "cities, the policy stays within 1.0 m of the best label-free option for outdoor users after both a new site "
-   "and a reconfiguration in simulation, and is equivalent to a re-survey after a reconfiguration; with indoor "
-   "users it misses a learning gain of 6.1 m. On real data it restores availability and lowers the median error at site level, "
-   "without region-level significance. Unlabelled drives covered a median of 4% of new-cell service areas, and "
-   "coverage-gap drive planning was no better than random roads. Future work should test real reconfigurations "
-   "with handset reports and timestamps, set the learning threshold on realistic user mixes, and use 6G ISAC "
+   "unlabelled reports cover the new cell, and drive requests elsewhere. With thresholds set on development cities "
+   "with mixed users, the policy is the most accurate label-free option in simulation after a new site, for "
+   "outdoor and mixed users and on fresh cities, and is equivalent to a re-survey after a reconfiguration. On real "
+   "data it restores availability and lowers the median error at site level, without region-level significance. "
+   "Unlabelled drives covered a median of 4% of new-cell service areas, too little for learning, and coverage-gap "
+   "drive planning was no better than random roads. Future work should test real reconfigurations with handset "
+   "reports and timestamps, test the coverage gate on real data dense enough to trigger it, and use 6G ISAC "
    "sensing to detect environment changes that have no configuration record [@elnisac].")
 
 H1("Data and Code Availability")

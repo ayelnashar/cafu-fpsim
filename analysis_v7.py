@@ -82,3 +82,18 @@ print(json.dumps({k: OUT[k] for k in ("kappa0_mixed", "worst_gap_outdoor", "wors
 for s in sim:
     print(s, {a: round(x, 2) for a, x in sim[s]["mean_p50"].items()}, "learned", sim[s]["learned_share"])
     print("   vs:", {a: (round(d["gain_m"], 2), d["wins"], round(d["p"], 4)) for a, d in sim[s]["new_vs"].items()})
+
+# ---------------- confirmation on FRESH simulated cities 600-611 (E1, kappa0 frozen before the run)
+conf = {}
+for lab, fn in (("outdoor", "v7_confirm_out.json"), ("mixed", "v7_confirm_mixed.json")):
+    rr = sorted(json.load(open(os.path.join(R, fn))), key=lambda r: r["seed"])
+    v = lambda a: [r["results"][a]["p50"] for r in rr]
+    arms = ["stale", "cm_delta", "twin", "twin_pseudo", "twin_pseudo_unet", "cafu_k1.01", "resurvey_full"]
+    m = {a: float(np.mean(v(a))) for a in arms + ["cafu"]}
+    conf[lab] = {"n": len(rr), "mean_p50": m, "cafu_vs": {a: pair(v("cafu"), v(a)) for a in arms},
+                 "learned_share": float(np.mean([r["results"]["cafu"]["p50"] != r["results"]["cafu_k1.01"]["p50"] for r in rr])),
+                 "G": (m["stale"] - m["cafu"]) / (m["stale"] - m["resurvey_full"])}
+OUT["confirm"] = conf
+json.dump(OUT, open(os.path.join(V7, "summary_v7.json"), "w"), indent=1)
+for lab in conf:
+    print("confirm", lab, {a: round(x, 2) for a, x in conf[lab]["mean_p50"].items()}, "G", round(conf[lab]["G"], 3))

@@ -19,7 +19,7 @@ txt = txt.replace("−", "-")
 nums = sorted(set(re.findall(r"(?<![\w.])(\d+\.\d+)", txt)), key=float)
 vals = []
 R = os.path.join(ROOT, "results")
-for f in glob.glob(f"{R}/v6/*.json") + glob.glob(f"{R}/v6/*.csv") + glob.glob(f"{R}/v5/*.csv") + glob.glob(f"{R}/v5/*.json"):
+for f in glob.glob(f"{R}/v7/*.json") + glob.glob(f"{R}/v6/*.json") + glob.glob(f"{R}/v6/*.csv") + glob.glob(f"{R}/v5/*.csv") + glob.glob(f"{R}/v5/*.json"):
     for x in re.findall(r"-?\d+\.\d+(?:e-?\d+)?", open(f).read()):
         try: vals.append(abs(float(x)))
         except ValueError: pass
