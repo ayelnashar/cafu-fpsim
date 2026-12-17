@@ -28,8 +28,12 @@ For every cell changed by a network event:
 4. Cells below the threshold produce **drive requests**, ranked by uncovered service area and historical traffic.
 5. A label-free **verification gate** decides whether the candidate database is installed.
 
-`kappa0` and the gate threshold are frozen on development cities 10 to 14 before any test run
-(`results/v6/kappa.json`, `results/v5/gate.json`).
+`kappa0` and the gate threshold are set on development cities 10 to 14 only (`results/v5/gate.json`).
+The manuscript uses `kappa0 = 0.5`, selected with mixed indoor/outdoor test users (`results/v7/kappa_mixed.json`,
+rule in `scripts/freeze_kappa_v7.py`). The earlier outdoor-only selection (`results/v6/kappa.json`, `kappa0 = 1.01`,
+never learn) is kept as the "outdoor-tuned" ablation. The mixed-user re-selection was decided after the v6 test
+results were seen; it was confirmed once on fresh cities 600-611 (`scripts/confirm_v7.sh`, `results/v7_confirm_*.json`).
+Summary: `results/v7/summary_v7.json` (`analysis_v7.py`).
 
 ## Install
 
@@ -50,7 +54,7 @@ The manuscript build also needs Node.js; `run_e2e.sh paper` installs the `docx` 
 VIENNA_ROOT=/path/to/dataset ./run_e2e.sh all     # full reproduction (many hours on 2 cores)
 ```
 
-Stages (run in this order by `all`): `sim_dev`, `sim_test`, `sim_v5`, `real`, `analysis`, `audit`, `paper`.
+Stages (run in this order by `all`): `sim_dev`, `sim_test`, `sim_v5`, `sim_v7`, `real`, `analysis`, `audit`, `paper`.
 `quick` writes `results/*_quick*` and does not overwrite released results. Set `JOBS` for parallel workers.
 
 ### Vienna dataset

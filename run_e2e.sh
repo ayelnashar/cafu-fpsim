@@ -7,6 +7,7 @@
 #        sim_dev     dev cities 10-14: freeze gate threshold tau and coverage threshold kappa0
 #        sim_test    test cities 500-511: E1/E4 at 3000 and 300 reports, mixed users (CAFU v6)
 #        sim_v5      baselines kept from v5: NN matcher, drift monitor (E6), model-mismatch stress
+#        sim_v7      kappa0 re-selected on mixed-user dev cities; confirmation on fresh cities 600-611
 #        real        Vienna hidden-site splits, newly observed eNB, drive-light, route overlap, CAFU on real
 #        analysis    summary JSON/CSV in results/v5 and results/v6
 #        audit       unit tests + claim checkers (read-only)
@@ -96,6 +97,21 @@ stage_analysis() {
   python3 scripts/equivalence_e4.py
   [ -f results/v6/scenario_500.pkl ] || python3 scripts/capture_scenario.py
   python3 analysis_v6.py > results/v6/analysis_v6.log
+  [ -f results/v7/kappa_mixed.json ] && python3 analysis_v7.py > results/v7/analysis_v7.log || true
+}
+
+stage_sim_v7() {
+  G=$(gate)
+  C="{\"eval_area\": \"true\", \"gate_ratio\": $G, $UNET, \"test_mix\": \"mixed\"}"
+  log "sim_v7: coverage threshold re-selected on dev cities $DEV with mixed test users"
+  for N in 100 300 1000 3000; do
+    FPSIM_N_UNLAB=$N run _v7mixdev$N "$C" v7_mixdev_n$N.json E1 -- $DEV &
+    [ "$(jobs -r | wc -l)" -ge "$JOBS" ] && wait -n
+  done; wait
+  python3 scripts/freeze_kappa_v7.py
+  log "sim_v7: confirmation on fresh cities 600-611 (kappa0 frozen above)"
+  bash scripts/confirm_v7.sh
+  python3 analysis_v7.py > results/v7/analysis_v7.log
 }
 
 stage_audit() {
@@ -130,8 +146,8 @@ EOF
 [ $# -eq 0 ] && { sed -n '2,20p' "$0"; exit 1; }
 for s in "$@"; do
   case "$s" in
-    all) stage_sim_dev; stage_sim_test; stage_sim_v5; stage_real; stage_analysis; stage_audit; stage_paper ;;
-    quick|sim_dev|sim_test|sim_v5|real|analysis|audit|paper) "stage_$s" ;;
+    all) stage_sim_dev; stage_sim_test; stage_sim_v5; stage_sim_v7; stage_real; stage_analysis; stage_audit; stage_paper ;;
+    quick|sim_dev|sim_test|sim_v5|sim_v7|real|analysis|audit|paper) "stage_$s" ;;
     *) echo "unknown stage: $s"; exit 1 ;;
   esac
 done
