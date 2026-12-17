@@ -38,7 +38,7 @@ def arr(x0, y0, x1, y1, txt=None, dx=0.12):
     ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=6.5, lw=0.7, color="black", shrinkA=0, shrinkB=0))
     if txt: ax.text((x0 + x1) / 2 + dx, (y0 + y1) / 2, txt, fontsize=5.6, va="center", ha="left" if dx >= 0 else "right")
 X = [0.3, 2.75, 5.2, 7.65]; BW = 2.05
-for x, t in zip(X, ["Old fingerprint\nDB (labelled)", "Configuration\nchange record", "3D building\nmodel", "Unlabelled UE\nreports (MDT)"]):
+for x, t in zip(X, ["Old fingerprint\nDB (labeled)", "Configuration\nchange record", "3D building\nmodel", "Unlabeled UE\nreports (MDT)"]):
     box(x, 7.95, BW, 0.95, t, fc="#ededed")
 BUS = 7.45
 for x in X:
@@ -156,7 +156,7 @@ for key, mk, col, lab in (("cov", "o", C[1], "Coverage-gap roads (CAFU)"), ("twi
                           ("rand", "D", C[2], "Random roads (mean of 5)")):
     ax.plot(kms, [D["model_fill"]] + [D[f"drive_{key}_{b:g}"] for b in kms[1:]], "-" + mk, ms=3, color=col, lw=1.0, label=lab)
 ax.axhline(D["drive_all"], color="black", ls="--", lw=0.8, label=f"All update drives (median {S6['real_drive']['km_available_median']:.1f} km)")
-ax.set_xlabel("Labelled driving budget (km)"); ax.set_ylabel("Median error, common support (m)")
+ax.set_xlabel("Labeled driving budget (km)"); ax.set_ylabel("Median error, common support (m)")
 ax.set_xticks(kms); ax.set_xticklabels(["0", "0.5", "1", "2", "4"]); ax.legend(loc="upper right", fontsize=6.2)
 ax.set_ylim(140, 175)
 save(fig, "fig8_real_drive.png")

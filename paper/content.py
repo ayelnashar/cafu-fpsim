@@ -14,9 +14,9 @@ ABSTRACT = (
     "whenever a site is added or an antenna is re-steered, and is usually repaired by a drive test. We propose a "
     "coverage-aware fingerprint update policy (CAFU) that chooses the update for each changed cell rather than "
     "one technique everywhere. A reconfigured cell receives the commanded change in antenna gain and power; a new "
-    "cell receives a calibrated propagation-model prediction, corrected by learning from unlabelled user reports "
+    "cell receives a calibrated propagation-model prediction, corrected by learning from unlabeled user reports "
     "only when a label-free coverage statistic shows that the reports cover at least half of its service area; "
-    "and uncovered areas become requests for short labelled drives. Thresholds were set on development cities "
+    "and uncovered areas become requests for short labeled drives. Thresholds were set on development cities "
     "with mixed indoor and outdoor users. In simulation, CAFU is significantly more accurate than every fixed "
     "label-free policy after a new site, for outdoor and mixed users and on 12 fresh confirmation cities, and "
     "after a reconfiguration it matches a re-survey within 1 m. On a public Vienna drive-test dataset with a "
@@ -96,7 +96,7 @@ Pp("Cellular operators must locate users for location-based services (LBS) and e
    "RSRP is the power of a cell's reference signal at the handset, in dBm (decibels relative to 1 mW), and a user's measurement report is located by "
    "finding the stored entries it most resembles [@bahl], [@mondal]. The method needs no timing hardware and "
    "works for every handset, indoors or outdoors, because it uses reports that handsets already send. Outdoor "
-   "field trials on Long Term Evolution (LTE, the 4G radio standard) networks report errors from about 20 m to a few hundred metres depending on density and data "
+   "field trials on Long Term Evolution (LTE, the 4G radio standard) networks report errors from about 20 m to a few hundred meters depending on density and data "
    "[@zhangfield], [@lilei], [@pan].")
 Pp("The database is valid only for the network on which it was recorded. Operators add sites, change antenna tilt "
    "(the vertical pointing angle of the beam) and azimuth (its horizontal direction), and adjust transmit power "
@@ -105,34 +105,34 @@ Pp("The database is valid only for the network on which it was recorded. Operato
    "database. The usual repair is a drive test, in which a vehicle with a scanner and a satellite receiver "
    "measures the area again, as in operator field campaigns [@elnlte13]. Drive tests cost time and money, so 3GPP introduced minimization of drive "
    "tests (MDT), a function that collects measurement reports from ordinary handsets, called user equipment (UE) "
-   "[@ts37320], [@hapsari]. MDT reports often lack a trusted position; we call such reports unlabelled, and a report "
-   "with a trusted position labelled.")
+   "[@ts37320], [@hapsari]. MDT reports often lack a trusted position; we call such reports unlabeled, and a report "
+   "with a trusted position labeled.")
 Pp("Work on fingerprint updating usually applies one technique to every change: a propagation model, learning "
-   "from unlabelled reports, or crowdsourced relabelling [@viel], [@chahoud], [@huang], [@chiu]. In a preliminary "
+   "from unlabeled reports, or crowdsourced relabeling [@viel], [@chahoud], [@huang], [@chiu]. In a preliminary "
    "benchmark we found that no single technique is best for all change types. After a reconfiguration of existing "
    "cells, adding the commanded change in antenna gain to the stored values is as good as a new survey. A "
    "propagation model, which predicts RSRP from geometry and the antenna settings, is worse there because it "
    "discards the measured shadowing (the location-dependent loss caused by buildings and terrain). After a new site, the new cells have "
-   "no stored values, so a model is needed. Learning from unlabelled reports helps only when those reports cover "
+   "no stored values, so a model is needed. Learning from unlabeled reports helps only when those reports cover "
    "the new cell's service area, which on real data they rarely do.")
 Pp("This paper treats fingerprint maintenance as a decision made for each changed cell rather than "
    "as a single estimator. To our knowledge, no previous fingerprint-update method (i) selects the update operator per changed "
-   "cell from the change type in the configuration record, (ii) decides from unlabelled data alone, through an "
+   "cell from the change type in the configuration record, (ii) decides from unlabeled data alone, through an "
    "explicit coverage statistic, whether learning from those data can be trusted, or (iii) turns the cells that "
-   "fail this test into a ranked request for labelled measurements. The contributions are the following.")
+   "fail this test into a ranked request for labeled measurements. The contributions are the following.")
 BUL([
     "1) A coverage-aware fingerprint update policy (CAFU) with three rules: the configuration delta (the "
-    "commanded change in antenna gain and power) for reconfigured cells, a calibrated propagation model for new cells, and residual learning from unlabelled "
+    "commanded change in antenna gain and power) for reconfigured cells, a calibrated propagation model for new cells, and residual learning from unlabeled "
     "reports only when an MDT coverage statistic exceeds a threshold. Cells that fail the test generate drive "
     "requests ranked by coverage gaps and historical traffic, and every candidate database is checked by a "
     "label-free verification gate before it is installed.",
     "2) A formulation of fingerprint updating as a choice of update operator per cell under a "
-    "labelled-measurement budget, and the MDT coverage statistic $\\kappa_c$, which is computed from unlabelled "
+    "labeled-measurement budget, and the MDT coverage statistic $\\kappa_c$, which is computed from unlabeled "
     "reports alone and predicts whether residual learning can be trusted.",
-    "3) An evaluation in which thresholds are set on development cities and never on test cities, with a "
-    "confirmation on 12 fresh cities, simulated test cities with known "
-    "ground truth and outdoor and indoor users, and the public Vienna 4G/5G drive-test dataset [@vienna] with "
-    "chronological splits. CAFU is compared with every fixed policy, a cell identity (cell-ID) baseline, a "
+    "3) An evaluation on simulated test cities with known "
+    "ground truth and outdoor and indoor users, and on the public Vienna 4G/5G drive-test dataset [@vienna] with "
+    "chronological splits. Thresholds are set on development cities only, and the main result is confirmed on 12 "
+    "fresh cities. CAFU is compared with every fixed policy, a cell identity (cell-ID) baseline, a "
     "neural-network matcher, ablations of the learning step and re-survey upper bounds.",
     "4) Evidence on what does and does not work. In simulation CAFU is significantly more accurate than every "
     "fixed label-free policy after a new site, for outdoor and mixed users and on the confirmation cities, and "
@@ -141,36 +141,36 @@ BUL([
     "triggered on the real drives.",
 ])
 Pp("Section II reviews related work. Section III states the system model and the problem. Section IV presents "
-   "CAFU. Section V describes the evaluation, Section VI the results and Section VII the limitations. Section VIII "
+   "CAFU. Section V describes the evaluation, Section VI the results and Section VII the discussion and limitations. Section VIII "
    "concludes.")
 
 # =============================================================== II
 H1("Related Work")
 H2("Cellular Fingerprint Positioning")
-Pp("Weighted k-nearest-neighbour (kNN) matching, which places a user at a weighted average of the $K$ "
+Pp("Weighted k-nearest-neighbor (kNN) matching, which places a user at a weighted average of the $K$ "
    "stored points whose signal values are closest to the measurement, was introduced for indoor wireless local "
-   "area network (WLAN) positioning [@bahl] and has been applied to LTE outdoors with MDT data [@mondal], deep networks "
-   "[@zhangfield], [@lilei] and data augmentation of operator MDT records [@chahoud]. A recent survey treats "
+   "area network (WLAN) positioning [@bahl] and has been applied to LTE outdoors with MDT data [@mondal], with deep networks "
+   "[@zhangfield], [@lilei] and with data augmentation of operator MDT records [@chahoud]. A recent survey treats "
    "database construction, updating and matching as separate stages [@pan], and 3GPP has studied artificial intelligence (AI) and machine "
-   "learning positioning with labelled data from positioning reference units (devices at known places) "
-   "[@tr38843]. Outdoor fingerprinting with sparse data can have errors of hundreds of metres; a reproducible "
+   "learning positioning with labeled data from positioning reference units (devices at known places) "
+   "[@tr38843]. Outdoor fingerprinting with sparse data can have errors of hundreds of meters; a reproducible "
    "study on LoRaWAN, a low-power wide-area network, reports a median of 204 m for its best method [@anagnostopoulos].")
 H2("Updating Fingerprint Databases")
-Pp("Most update methods come from indoor WiFi. Jung and Han build and maintain radio maps from crowdsourced "
+Pp("Most update methods come from indoor Wi-Fi. Jung and Han build and maintain radio maps from crowdsourced "
    "fingerprints without locations [@jung]. Huang et al. refine a Gaussian-process (GP) radio map online from "
    "crowdsourced measurements with noisy location labels [@huang]. Niu et al. update maps online while accounting "
-   "for crowd effects [@niu]. Chiu et al. update fingerprints from unlabelled signals after access points move, "
+   "for crowd effects [@niu]. Chiu et al. update fingerprints from unlabeled signals after access points move, "
    "change power or appear, using a graph neural network, a network that learns over the links between measurements [@chiu]. For cellular networks, Viel et al. study the "
    "detection and tracking of configuration changes in crowdsourced fingerprint systems [@viel], and Zhang et al. "
    "transfer positioning models across domains with telecom data [@zhang]. Table {tab:related} compares these works. None "
-   "of them selects the update method per change type, tests whether unlabelled data cover the changed area, or "
-   "plans labelled measurements where they do not.")
+   "of them selects the update method per change type, tests whether unlabeled data cover the changed area, or "
+   "plans labeled measurements where they do not.")
 TAB("Comparison with related fingerprint-update work.",
     ["Work", "Signal", "Update data", "Per-change rule", "Plans drives"],
-    [["[@jung]", "WiFi", "Unlabelled crowd", "No", "No"],
+    [["[@jung]", "WiFi", "Unlabeled crowd", "No", "No"],
      ["[@huang]", "WiFi", "Crowd, noisy labels", "No", "No"],
      ["[@niu]", "WiFi", "Online, phone sensors", "No", "No"],
-     ["[@chiu]", "WiFi", "Unlabelled signals", "No", "No"],
+     ["[@chiu]", "WiFi", "Unlabeled signals", "No", "No"],
      ["[@viel]", "Cellular", "Crowdsourced", "Detects changes", "No"],
      ["[@chahoud]", "Cellular", "MDT augmentation", "No", "No"],
      ["[@polyzos]", "5G map", "Selected labels", "No", "Yes (active)"],
@@ -221,8 +221,8 @@ H2("Change Events and Available Information")
 Pp("A change event $E$ affects a set of cells $\\bb{C}_E = \\bb{N} \\cup \\bb{M}$, where $\\bb{N}$ holds new cells "
    "and $\\bb{M}$ reconfigured existing cells. After the event the operator has: the old database "
    "$\\bf{F}^{\\rm{old}}$; the configuration management (CM) record, which gives the position, azimuth, tilt and "
-   "power of each cell before and after the event, with errors; a 3D building model; the set $\\bb{U}$ of unlabelled reports "
-   "collected after the event; and, optionally, a budget of $B$ km of labelled driving. Faults that "
+   "power of each cell before and after the event, with errors; a 3D building model; the set $\\bb{U}$ of unlabeled reports "
+   "collected after the event; and, optionally, a budget of $B$ km of labeled driving. Faults that "
    "change a cell without a CM record, such as an antenna knocked out of alignment, are a third event type, "
    "handled by a drift monitor (Section IV-E).")
 H2("Propagation Model")
@@ -242,7 +242,7 @@ Pp("An update policy $\\pi$ maps the available information to a new database and
 EQ("\\fn{min}_{\\pi}{\\bb{E}\\brack{\\norm{\\hat{\\bf{x}}_{\\pi}(\\bf{r}) - \\bf{x}}_2}} ~~ \\rm{s.t.} ~~ L(\\pi) \\le B", "prob")
 Pp("where $\\bf{x}$ is the user's true position, $\\hat{\\bf{x}}_{\\pi}(\\bf{r})$ the position estimated "
    "from report $\\bf{r}$ with the database produced by $\\pi$, $\\norm{\\cdot}_2$ the straight-line distance, "
-   "$\\bb{E}[\\cdot]$ the average over future reports, and $L(\\pi)$ the kilometres of labelled driving the policy "
+   "$\\bb{E}[\\cdot]$ the average over future reports, and $L(\\pi)$ the kilometers of labeled driving the policy "
    "requests. In words: choose the policy whose estimates are on average closest to the truth without driving "
    "more than $B$ km. With $B = 0$ the policy must be label-free. The expectation cannot be computed at update time, so CAFU uses rules "
    "whose parameters are fixed on development data and checks each candidate with a label-free gate.")
@@ -250,8 +250,8 @@ Pp("where $\\bf{x}$ is the user's true position, $\\hat{\\bf{x}}_{\\pi}(\\bf{r})
 # =============================================================== IV
 H1("Coverage-Aware Update Policy")
 Pp("Fig. {fig:fig1_framework} shows the policy and Algorithm 1 lists its steps. The rules act per changed cell, so one event can "
-   "use different rules for different cells; a new site with down-tilted neighbours uses Rule 2 for the new cells "
-   "and Rule 1 for the neighbours.")
+   "use different rules for different cells; a new site with down-tilted neighbors uses Rule 2 for the new cells "
+   "and Rule 1 for the neighbors.")
 FIG("fig1_framework.png", "Coverage-aware update policy (CAFU). Inputs (grey) are available after a change "
     "without new position labels. Each changed cell follows Rule 1 or Rule 2; new cells whose MDT coverage is "
     "below the threshold produce drive requests (green). Every candidate database is checked by the verification gate before installation.")
@@ -266,7 +266,7 @@ Pp("where superscripts b and a denote before and after the change, and $\\Delta 
    "building model nor reports.")
 H2("Rule 2: New Cells")
 Pp("A new cell has no stored values, so its column is predicted by the propagation model. The model is first "
-   "calibrated on the old database, which holds labelled RSRP of unchanged cells:")
+   "calibrated on the old database, which holds labeled RSRP of unchanged cells:")
 EQ("\\tilde{T}_c(\\bf{x}) = T_c(\\bf{x}) + a + b N_c(\\bf{x}) + \\gamma_c", "calib")
 Pp("The calibration adds three corrections to the model prediction $T_c$: a global offset $a$, an extra "
    "loss of $\\abs{b}$ dB per building crossed (the slope $b \\le 0$), and a per-cell offset $\\gamma_c$. They are "
@@ -278,7 +278,7 @@ Pp("The calibration adds three corrections to the model prediction $T_c$: a glob
    "affected area, defined as the grid points where a new cell is predicted above the reporting level or a "
    "reconfigured cell changes by more than 3 dB within 10 dB of the strongest cell.")
 H2("MDT Coverage and Residual Learning")
-Pp("Residual learning corrects $\\tilde{T}_c$ with unlabelled reports. The residual is the part of the measured "
+Pp("Residual learning corrects $\\tilde{T}_c$ with unlabeled reports. The residual is the part of the measured "
    "RSRP that the calibrated model does not explain. Each report is placed with the updated "
    "database using only unchanged cells, by kNN for isolated reports (keeping the half whose $K$ nearest "
    "grid points are least spread out) and by hidden Markov model (HMM) map matching for time-ordered tracks, which "
@@ -307,7 +307,7 @@ Pp("where $\\abs{\\bb{S}_c}$ is the number of service-area points and the indica
 EQ("\\kappa_c \\ge \\kappa_0", "rule3")
 Pp("and otherwise keeps Rule 2 and issues a drive request for the cell. The threshold $\\kappa_0$ was chosen from "
    "$\\{0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.01\\}$ on development cities 10 to 14 with 100, 300, 1000 and 3000 "
-   "unlabelled reports and test users of the mixed type described in Section V-A, by minimizing the mean "
+   "unlabeled reports and test users of the mixed type described in Section V-A, by minimizing the mean "
    "median error; the value 1.01 means never learn. Section VI-A reports the outcome and how this choice was "
    "made.")
 H2("Coverage-Gap Drive Planning")
@@ -320,10 +320,10 @@ Pp("where $j$ runs over the grid points of the segment, $\\bb{A}$ is the set of 
    "point, a proxy for user traffic. In words, $q_s$ counts the points of the segment where a new cell "
    "matters and no report is nearby, and weights each by $\\fn{log}{\\paren{1 + h_j}}$ so that busy points count more "
    "without one very busy point dominating. Segments are driven in decreasing order of $q_s$ until the budget is used. "
-   "The labelled measurements are added to the database, and the new-cell columns elsewhere are filled with "
-   "$\\tilde{T}_c$ plus a GP residual fitted on the labelled reports when a cell has at least five of them.")
+   "The labeled measurements are added to the database, and the new-cell columns elsewhere are filled with "
+   "$\\tilde{T}_c$ plus a GP residual fitted on the labeled reports when a cell has at least five of them.")
 ALG("Algorithm 1: Coverage-aware fingerprint update (CAFU)",
-    ["Input: $\\bf{F}^{\\rm{old}}$, CM record, building model, unlabelled reports $\\bb{U}$, budget $B$, thresholds $\\kappa_0$, $\\tau$",
+    ["Input: $\\bf{F}^{\\rm{old}}$, CM record, building model, unlabeled reports $\\bb{U}$, budget $B$, thresholds $\\kappa_0$, $\\tau$",
      "1: Calibrate $\\tilde{T}$ on $\\bf{F}^{\\rm{old}}$ {eq:calib}; $\\bf{F} \\leftarrow \\bf{F}^{\\rm{old}}$",
      "2: for each reconfigured cell $c \\in \\bb{M}$: update column $c$ by Rule 1 {eq:rule1}",
      "3: for each new cell $c \\in \\bb{N}$: set column $c$ to $\\tilde{T}_c$ in the affected area",
@@ -333,7 +333,7 @@ ALG("Algorithm 1: Coverage-aware fingerprint update (CAFU)",
      "7: if $B > 0$: rank segments by $q_s$ {eq:score}, drive in order up to $B$ km, add labels",
      "8: install $\\bf{F}$ if $\\rho \\le \\tau$ {eq:gate}; otherwise keep $\\bf{F}^{\\rm{old}}$"])
 H2("Verification Gate and Drift Monitor")
-Pp("Before installation, each candidate is checked on held-out unlabelled reports. Each report is placed with "
+Pp("Before installation, each candidate is checked on held-out unlabeled reports. Each report is placed with "
    "the candidate using unchanged cells, its offset {eq:off} is removed, and the median absolute difference $m$ "
    "between observed and stored RSRP of the changed cells is computed, giving $m_{\\rm{cand}}$ for the candidate "
    "and $m_{\\rm{stale}}$ for the old database. The candidate is installed if")
@@ -350,7 +350,7 @@ Pp("In words, $\\rho$ compares how well the candidate and the old (stale) databa
    "enters Rule 1.")
 H2("Complexity")
 Pp("Rule 1 costs one antenna-gain evaluation per affected grid point and cell. Rule 2 costs one model "
-   "prediction per grid point and new cell. Computing $\\kappa_c$ needs one nearest-neighbour query per service-"
+   "prediction per grid point and new cell. Computing $\\kappa_c$ needs one nearest-neighbor query per service-"
    "area point against a k-d tree (a spatial index for fast nearest-point search) of report positions. Report placement dominates the cost, with one kNN search "
    "per report. The policy adds no training when learning is not selected.")
 
@@ -358,14 +358,14 @@ Pp("Rule 1 costs one antenna-gain evaluation per affected grid point and cell. R
 H1("Evaluation Setup")
 H2("Simulated Cities")
 Pp("Table {tab:sim} lists the simulator settings. Each city is 1500 m × 1500 m with random buildings on a 10 m raster "
-   "and hexagonal three-sector sites at 1.8 GHz. After a change, 3000 unlabelled reports are generated (40% "
+   "and hexagonal three-sector sites at 1.8 GHz. After a change, 3000 unlabeled reports are generated (40% "
    "indoor with entry loss drawn from a normal distribution with mean 15 dB and standard deviation 5 dB, 40% "
    "outdoor on tracks, 20% outdoor points), each with a device offset of 3 dB standard deviation; their "
    "positions are never used by any label-free method. Two events are tested; their labels E1 and E4 follow the event numbering of the released code. E1 adds a three-sector site near "
-   "the centre and down-tilts by 2° the neighbouring cells within 700 m that face it. E4 changes the tilt "
-   "(+4°), azimuth (+30°) and power (−6 dB) of three existing cells. Evaluation uses 1500 labelled "
+   "the center and down-tilts by 2° those neighboring cells within 700 m that face it. E4 changes the tilt "
+   "(+4°), azimuth (+30°) and power (−6 dB) of three existing cells. Evaluation uses 1500 labeled "
    "(true-position) outdoor test reports in the truly affected area of each of 12 test cities (500 to 511). A second test set "
-   "(mixed users) has 40% indoor users and device offsets. A low-volume run uses 300 unlabelled reports. A confirmation set of 12 "
+   "(mixed users) has 40% indoor users and device offsets. A low-volume run uses 300 unlabeled reports. A confirmation set of 12 "
    "further cities (600 to 611), generated after all thresholds were frozen, repeats E1 with outdoor and mixed "
    "test users.")
 TAB("Simulator settings.",
@@ -378,7 +378,7 @@ TAB("Simulator settings.",
      ["Report noise, floor", "3 dB, −124 dBm, 1 dB steps, top 8 cells"],
      ["CM errors", "20 m position, 5° azimuth"],
      ["Old database", "Scanner survey, 2 passes"],
-     ["Unlabelled reports", "3000 (300 in low-volume run)"],
+     ["Unlabeled reports", "3000 (300 in low-volume run)"],
      ["Test reports", "1500 per city, 12 test cities"],
      ["Confirmation cities", "600 to 611 (E1 only)"],
      ["Development cities", "10 to 14 (thresholds only)"]],
@@ -386,13 +386,13 @@ TAB("Simulator settings.",
 H2("Vienna Protocol")
 Pp("The Vienna dataset provides LTE scanner RSRP with satellite positions of about 4 m accuracy for three "
    "operators on 18 drive days, with site positions and azimuths estimated from the campaign [@vienna]. "
-   "Buildings come from the city's open building model [@bkm]. No real network change is labelled in the data, so "
+   "Buildings come from the city's open building model [@bkm]. No real network change is labeled in the data, so "
    "a change is created by hiding a site: every cell of an eNodeB (eNB, an LTE base station) is removed from the "
    "historical database, and the policy must add them back from the dataset's site record and from later drives "
-   "used as unlabelled reports. Regions are 2 km × 2 km squares, chosen with candidate eNBs from historical "
+   "used as unlabeled reports. Regions are 2 km × 2 km squares, chosen with candidate eNBs from historical "
    "data only. Splits are rolling-origin, meaning that the test day moves forward in time and only "
-   "earlier days are used: for each of the last three later days with data (the test day), the update data are all "
-   "later days strictly before it. A split is eligible if it has at least 50 test reports "
+   "earlier days are used. Each of the last three later days with data serves in turn as the test day, and the "
+   "update data are all later days strictly before it. A split is eligible if it has at least 50 test reports "
    "within 600 m of the hidden site (the affected area). Of 41 splits, 22 are eligible, covering 17 sites in five "
    "regions (16 of the sites belong to operator A), with test days 14 October 2024, 27 October 2024 and 8 "
    "February 2025. Errors are compared on common support, that is, on the test reports for which every compared "
@@ -401,9 +401,10 @@ H2("Compared Policies")
 Pp("Fixed label-free policies apply one technique to every changed cell: the stale database; the raw "
    "configuration delta everywhere (Rule 1 for reconfigured cells and the plain UMa prediction for new cells); "
    "the calibrated model everywhere (Rule 2 also for reconfigured cells); and the model with a GP or U-Net "
-   "residual always applied. A cell-ID "
-   "baseline places the user at the site of the strongest reported cell [@ts36305]. Labelled references are a "
-   "sparse GP from 50 labelled samples, a scoped re-survey of the affected area, and a whole-grid re-survey. On "
+   "residual always applied (the always-GP and always-U-Net policies, “Model + GP always” and “Model + "
+   "U-Net always” in the tables). A cell-ID "
+   "baseline places the user at the site of the strongest reported cell [@ts36305]. Labeled references are a "
+   "sparse GP from 50 labeled samples, a scoped re-survey of the affected area, and a whole-grid re-survey. On "
    "real data, drive planning is compared with roads chosen by predicted change (the number of segment points in "
    "$\\bb{A}$) and with five random road orders. As ablations of the learning step we evaluate the GP with a "
    "minimum of 20 or 5 reports, HMM placement of tracks, a two-parameter correction (a per-cell offset and a "
@@ -416,7 +417,7 @@ Pp("Fixed label-free policies apply one technique to every changed cell: the sta
    "would have, so it is an oracle upper bound (a reference that uses information unavailable in practice).")
 H2("Metrics and Statistics")
 Pp("Accuracy is the median horizontal error; we also report availability and the share of reports within "
-   "100 m and 250 m, with a missing fix counted as failure. Each comparison pairs two policies on the same cities "
+   "100 m and 250 m, with a missing fix counted as a failure. Each comparison pairs two policies on the same cities "
    "or sites and reports a $p$-value, the probability of a difference at least as large as the observed one if the "
    "two policies were equally accurate; we call a difference significant when $p < 0.05$, and say that two "
    "policies are tied when it is not. Paired comparisons use the exact Wilcoxon signed-rank test over cities or "
@@ -431,7 +432,7 @@ Pp("Accuracy is the median horizontal error; we also report availability and the
 EQ("\\Delta_{\\pi} = \\bar{e}_{\\pi} - \\fn{min}_{\\pi' \\in \\Pi_0}{\\bar{e}_{\\pi'}}", "gap")
 Pp("where $\\bar{e}_{\\pi}$ is the median error of $\\pi$ averaged over test cities and $\\Pi_0$ is the set of "
    "label-free update policies: the raw delta everywhere, the model everywhere, the model with a GP or U-Net "
-   "residual always applied, and CAFU. The stale database is left out because it is never the most accurate. $\\Delta_{\\pi} = 0$ means that $\\pi$ is the most "
+   "residual always applied, and both versions of CAFU (Section VI-A). The stale database is left out because it is never the most accurate. $\\Delta_{\\pi} = 0$ means that $\\pi$ is the most "
    "accurate label-free policy in that setting. The share of the re-survey gain that a policy recovers is")
 EQ("G = \\frac{\\bar{e}_{\\rm{stale}} - \\bar{e}_{\\pi}}{\\bar{e}_{\\rm{stale}} - \\bar{e}_{\\rm{full}}}", "rec")
 Pp("where “full” denotes the whole-grid re-survey. $G = 0$ means no improvement over the stale database and "
@@ -456,7 +457,7 @@ Pp("The coverage threshold was selected twice, and we report both selections. Th
    "Fig. {fig:fig2_scenario_sim} shows why coverage depends on volume: with 300 reports the placed reports cover "
    "42% of the new cells' service area in city 500, and with 3000 reports 95%.")
 FIG("fig2_scenario_sim.png", "Simulated city 500 after a new site (E1). Shaded: predicted service area of the "
-    "new cells. Dots: unlabelled reports that hear a new cell, at their estimated positions. (a) 300 reports. "
+    "new cells. Dots: unlabeled reports that hear a new cell, at their estimated positions. (a) 300 reports. "
     "(b) 3000 reports.")
 H2("New Site (E1, Simulated)")
 Pp("Table {tab:simres} and Fig. {fig:fig3_sim_cdf}(a) give the test results, and Fig. {fig:fig4_sim_regret} shows "
@@ -464,10 +465,10 @@ Pp("Table {tab:simres} and Fig. {fig:fig3_sim_cdf}(a) give the test results, and
    "the coverage of the new cells exceeds 0.5 in all 12 cities, so CAFU applies the U-Net residual to them. CAFU "
    "reaches 26.9 m against 34.6 m for the stale database, a gain of 7.7 m in 11 of 12 cities ($p = 0.0015$), and "
    "recovers 40% of the re-survey gain {eq:rec}. It is the most accurate label-free policy: 0.9 m better than the "
-   "U-Net always in all 12 cities ($p = 0.0005$), 2.1 m better than the GP always (11 of 12, $p = 0.0015$), 3.3 m "
+   "always-U-Net policy in all 12 cities ($p = 0.0005$), 2.1 m better than the always-GP policy (11 of 12, $p = 0.0015$), 3.3 m "
    "better than the model everywhere (9 of 12, $p = 0.027$) and 11.8 m better than the raw configuration delta "
    "everywhere (12 of 12, $p = 0.0005$), which gives the new cells a plain UMa prediction. The main difference "
-   "from the U-Net always is that CAFU keeps Rule 1 for the down-tilted neighbours instead of replacing their "
+   "from the always-U-Net policy is that CAFU keeps Rule 1 for the down-tilted neighbors instead of replacing their "
    "stored values by the model. Outdoor-tuned CAFU reaches 28.7 m, 1.9 m behind, not significantly (8 of 12 "
    "cities, $p = 0.23$). Cell-ID has a median error of 258.6 m.")
 TAB("Median error (m) on simulated test cities 500 to 511, outdoor test users (mean over cities).",
@@ -481,17 +482,17 @@ TAB("Median error (m) on simulated test cities 500 to 511, outdoor test users (m
     [2840, 1100, 1100],
     "Lowest label-free values: CAFU in E1 (26.9 m) and CAFU and the raw delta in E4 (17.0 m, identical by "
     "construction). E4 has no new cell, so "
-    "residual learning does not run there and both learning rows equal the model everywhere. "
+    "residual learning does not run there, and both learning rows equal the model everywhere. "
     "NN: neural-network tile classifier (Section VI-D), trained on the model + U-Net database in E1 and on the model "
     "database in E4.", key="simres")
 FIG("fig3_sim_cdf.png", "Empirical cumulative distribution function (CDF) of the positioning error, that is, the "
     "share of test reports with an error at or below each value, on the simulated test cities (12 cities pooled, "
     "outdoor users). (a) New site (E1): the stale database, three fixed policies, CAFU and the whole-grid "
-    "re-survey; CAFU and the model + U-Net always nearly coincide, and CAFU's median error is 0.9 m lower. "
+    "re-survey; CAFU and the always-U-Net policy nearly coincide, and CAFU's median error is 0.9 m lower. "
     "(b) Reconfiguration (E4): CAFU coincides with the re-survey; the raw delta equals CAFU and is not drawn.")
 FIG("fig4_sim_regret.png", "Gap of each label-free policy, including outdoor-tuned CAFU (hollow circle), "
     "to the best of them in five simulated settings (mean over 12 test cities); 0 marks the best policy in that "
-    "setting. E1 3000 and E1 300: new site with 3000 or 300 unlabelled reports. E4: reconfiguration, where the "
+    "setting. E1 3000 and E1 300: new site with 3000 or 300 unlabeled reports. E4: reconfiguration, where the "
     "learning policies equal the model everywhere and the raw delta and both CAFU versions coincide. Left: outdoor "
     "test users; right: 40% indoor test users with device offsets.")
 H2("Reconfiguration (E4, Simulated)")
@@ -506,7 +507,7 @@ Pp("With only reconfigured cells, CAFU applies Rule 1 and equals the raw configu
 H2("Neural-Network Positioning")
 Pp("The NN matcher trained on the updated database reaches 23.5 m in E1, against 30.4 m for its equal-budget "
    "control, a gain of 6.9 m in all 12 cities ($p = 0.0005$). It is 15.2 m better than kNN on the raw "
-   "configuration delta (12 of 12 cities) and lower than CAFU with kNN (26.9 m). In E4 it reaches 16.5 m, "
+   "configuration delta (12 of 12 cities) and 3.4 m better than CAFU with kNN (26.9 m). In E4 it reaches 16.5 m, "
    "not significantly different from kNN on the raw delta ($p = 0.092$). On Vienna the picture reverses: the NN "
    "trained on the updated database has a median error of 265.2 m, against 160.0 m for kNN on CAFU's database "
    "(kNN better at 16 of 17 sites, $p < 0.001$; regions $p = 0.125$). Fine-tuning on the updated database still "
@@ -515,22 +516,22 @@ Pp("The NN matcher trained on the updated database reaches 23.5 m in E1, against
    "The NN is a matcher that can use any updated database; it complements the update policy rather than "
    "replacing it.")
 H2("Report Volume, Mixed Users and Model Mismatch")
-Pp("With only 300 unlabelled reports (mean coverage 0.34), coverage reaches 0.5 in 2 of the 12 cities, and "
+Pp("With only 300 unlabeled reports (mean coverage 0.34), coverage reaches 0.5 in 2 of the 12 cities, and "
    "CAFU learns only there. It reaches 30.0 m and is more accurate than every fixed label-free policy "
    "(Fig. {fig:fig4_sim_regret}): 1.2 m better than the model everywhere (10 of 12 cities, $p = 0.0068$), 2.4 m "
-   "better than the U-Net always (11 of 12, $p = 0.001$) and 3.2 m better than the GP always (11 of 12, "
+   "better than the always-U-Net policy (11 of 12, $p = 0.001$) and 3.2 m better than the always-GP policy (11 of 12, "
    "$p = 0.0024$). In the two cities where it learned, the error rose, so CAFU is 0.3 m behind outdoor-tuned CAFU "
    "at this volume, not significantly ($p = 0.5$).")
 Pp("Indoor users matter most for positioning that must continue from outdoors to indoors. With 40% indoor test "
    "users and device offsets, every policy has larger errors (stale 102.8 m in E1 and 85.8 m in E4). In E1, CAFU "
-   "learns in all 12 cities and reaches 83.1 m. It is 2.7 m better than the U-Net always (12 of 12 cities, "
-   "$p = 0.0005$), 7.0 m better than the GP always (12 of 12, $p = 0.0005$), 12.3 m better than the model everywhere "
+   "learns in all 12 cities and reaches 83.1 m. It is 2.7 m better than the always-U-Net policy (12 of 12 cities, "
+   "$p = 0.0005$), 7.0 m better than the always-GP policy (12 of 12, $p = 0.0005$), 12.3 m better than the model everywhere "
    "(11 of 12, $p = 0.001$) and 8.9 m better than outdoor-tuned CAFU, which never learns (10 of 12, $p = 0.0068$). "
    "In E4, CAFU is again the most accurate label-free policy (64.3 m, equal to the raw delta), 4.0 m better than "
    "the model everywhere (11 of 12 cities, $p = 0.005$) and not different from the whole-grid re-survey "
    "($p = 0.38$). Over the five simulated settings, the largest gap of CAFU to the best label-free policy is "
-   "0.3 m (at 300 reports, to its own outdoor-tuned version), against 4.0 m for the U-Net always, 7.0 m for the "
-   "GP always, 8.9 m for outdoor-tuned CAFU and 12.3 m for the model everywhere.")
+   "0.3 m (at 300 reports, to its own outdoor-tuned version), against 4.0 m for the always-U-Net policy, 7.0 m for the "
+   "always-GP policy, 8.9 m for outdoor-tuned CAFU and 12.3 m for the model everywhere.")
 Pp("The simulator's true propagation can also differ from the operator's model. In the preliminary benchmark on the same simulator (cities 500 to 508), we replaced the "
    "true propagation by UMa without buildings, by a model in which 25% or 50% of the antenna gain ignores tilt and azimuth, "
    "and by COST-231 Hata path loss, an empirical urban formula [@cost231]. The gain over stale of the model-based update with learning stayed "
@@ -542,17 +543,17 @@ FIG("fig_sim_stress.png", "Gain over the stale database of the model-based updat
     "share of the antenna gain that does not follow tilt and azimuth.")
 H2("Confirmation on Fresh Cities (Simulated)")
 Pp("CAFU with $\\kappa_0 = 0.5$ was run once on cities 600 to 611, which played no part in any choice. Table "
-   "{tab:confirm} gives the results for a new site (E1) with 3000 unlabelled reports. Coverage exceeded 0.5 in all "
+   "{tab:confirm} gives the results for a new site (E1) with 3000 unlabeled reports. Coverage exceeded 0.5 in all "
    "12 cities, so CAFU learned everywhere. With outdoor test users, CAFU reaches 28.5 m and is better than every "
-   "fixed label-free policy: by 0.8 m over the U-Net always (11 of 12 cities, $p = 0.0024$), 1.8 m over the GP "
+   "fixed label-free policy: by 0.8 m over the always-U-Net policy (11 of 12 cities, $p = 0.0024$), 1.8 m over the GP "
    "always (10 of 12, $p = 0.0049$), 4.5 m over the model everywhere (10 of 12, $p = 0.012$) and 9.5 m over the raw "
    "delta everywhere (9 of 12, $p = 0.021$). It gains 5.2 m over the stale database (9 of 12, $p = 0.016$) and is "
    "2.7 m better than outdoor-tuned CAFU, not significantly (9 of 12, $p = 0.092$). With mixed test users, CAFU "
-   "reaches 85.5 m: 2.1 m better than the U-Net always (9 of 12, $p = 0.027$), 6.4 m better than the GP always "
+   "reaches 85.5 m: 2.1 m better than the always-U-Net policy (9 of 12, $p = 0.027$), 6.4 m better than the always-GP policy "
    "(11 of 12, $p = 0.0049$), 15.5 m better than the model everywhere (12 of 12, $p = 0.0005$) and 12.3 m better "
    "than outdoor-tuned CAFU (12 of 12, $p = 0.0005$). The ordering found on cities 500 to 511 holds on the fresh "
    "cities.")
-TAB("Confirmation on fresh simulated cities 600 to 611: median error (m) after a new site (E1), 3000 unlabelled "
+TAB("Confirmation on fresh simulated cities 600 to 611: median error (m) after a new site (E1), 3000 unlabeled "
     "reports (mean over 12 cities).",
     ["Policy", "Outdoor users", "40% indoor users"],
     [["Stale database", "33.7", "98.0"], ["Raw configuration delta everywhere", "37.9", "124.4"],
@@ -575,12 +576,12 @@ TAB("Drift detection on 10 simulated test cities per case; 95% Clopper–Pearson
      ["Control (false alarms)", "0/10 (0.00–0.31)", "0/10 (0.00–0.31)"]],
     [1640, 1700, 1700], key="drift")
 H2("Hidden Site on Real Data (Vienna)")
-Pp("Table {tab:real} summarizes the 22 eligible splits. With no labelled budget, CAFU on Vienna uses Rule 2 for the "
+Pp("Table {tab:real} summarizes the 22 eligible splits. With no labeled budget, CAFU on Vienna uses Rule 2 for the "
    "hidden cells (there are no reconfigured cells). The coverage of the hidden cells never reaches "
    "$\\kappa_0 = 0.5$ (Section VI-I), so CAFU applies no learning on any real split. The stale database returns a fix for 82% of test reports in "
    "the affected area; CAFU restores availability to 100% and raises the share within 250 m from 0.53 to 0.68. On "
    "common support the median error falls from 176.6 m to 160.0 m, a site-level gain of 16.6 m (10 of 17 sites, "
-   "$p = 0.045$). The pre-registered region-level test gives a mean gain of 20.2 m in four of five regions with "
+   "$p = 0.045$). The prespecified region-level test gives a mean gain of 20.2 m in four of five regions with "
    "$p = 0.19$; with five regions the smallest attainable $p$ is 0.0625, and the result is not significant. "
    "Fig. {fig:fig5_real_sites} shows the sites and Fig. {fig:fig6_real_service} the service metrics. Always "
    "applying the U-Net residual gives a slightly lower median (159.4 m against 160.0 m), a difference that is not "
@@ -599,7 +600,7 @@ TAB("Hidden-site experiment, Vienna, affected area (22 splits, 17 sites, 5 regio
     [1900, 880, 700, 760, 760],
     "Medians on common support of each policy with the stale database; cell-ID versus CAFU on their own common "
     "support (CAFU 182.8 m there). The oracle re-inserts the hidden eNB's historical measurements. CAFU and the "
-    "model + U-Net always do not differ significantly ($p = 0.63$).", key="real")
+    "always-U-Net policy do not differ significantly ($p = 0.63$).", key="real")
 Pp("Rule 2 does not need the 3D building model on these data. The UMa prior without buildings gains 11.7 m over "
    "stale (9 of 17 sites, $p = 0.16$), and the calibrated model with buildings is 4.9 m better than the UMa prior, "
    "not significantly (10 of 17 sites, $p = 0.19$; regions $p = 0.50$). The oracle reference reaches 131.9 m, so "
@@ -617,7 +618,7 @@ TAB("Hidden-site gain of CAFU over stale versus the eligibility threshold (Vienn
 FIG("fig5_real_sites.png", "Median error per hidden site before (stale) and after CAFU (Vienna, affected area, "
     "common support; sites ordered by stale error).")
 FIG("fig6_real_service.png", "Availability and share within 250 m in the affected area (Vienna), averaged over "
-    "sites. A missing fix counts as failure.")
+    "sites. A missing fix counts as a failure.")
 H2("Coverage Explains When Learning Can Help")
 Pp("Across all 41 real splits, the MDT coverage of the hidden cells by later drives has a median of 0.044 and a "
    "maximum of 0.24, against 0.95 in the simulated test cities with 3000 reports. Fig. {fig:fig7_kappa_gain} plots the error change "
@@ -663,18 +664,18 @@ H2("Coverage-Gap Drive Planning on Real Data")
 Pp("Table {tab:drive} and Fig. {fig:fig8_real_drive} report the drive-planning test on the 22 eligible splits. The update days offer a median "
    "of 14.8 km of driving. The drive arms start from a model fill over the whole region (165.2 m with no driving), "
    "which differs from Rule 2's affected-area fill (160.0 m), so Fig. {fig:fig8_real_drive} compares road-selection rules on equal "
-   "terms but not with Table {tab:real}. Labelling all update drives gives 149.6 m. With 0.5 to 2 km, coverage-gap roads "
+   "terms but not with Table {tab:real}. Labeling all update drives gives 149.6 m. With 0.5 to 2 km, coverage-gap roads "
    "are about 2 m better than random roads on average, not significantly (best case 1 km: 9 of 17 sites, "
    "$p = 0.24$; regions $p = 0.125$). At 4 km random roads are 2.1 m better. Coverage-gap roads beat "
    "predicted-change roads at 1 km and 2 km at site level ($p = 0.047$ and $p = 0.027$), but not at region level "
    "($p = 0.125$ and $p = 0.25$). The coverage-gap score therefore does not choose better roads than chance.")
-TAB("Median error (m) on common support versus labelled driving budget (Vienna, 22 splits, 17 sites).",
+TAB("Median error (m) on common support versus labeled driving budget (Vienna, 22 splits, 17 sites).",
     ["Budget", "Coverage gap", "Predicted change", "Random (mean)"],
     [["0 km (model fill)", "165.2", "165.2", "165.2"], ["0.5 km", "160.8", "160.7", "162.8"],
      ["1 km", "158.0", "161.5", "160.3"], ["2 km", "152.6", "156.8", "154.9"], ["4 km", "153.8", "153.9", "151.7"],
      ["All update drives", "149.6", "149.6", "149.6"]],
     [1500, 1180, 1180, 1180], key="drive")
-FIG("fig8_real_drive.png", "Median error versus labelled driving budget for three road-selection rules (Vienna, "
+FIG("fig8_real_drive.png", "Median error versus labeled driving budget for three road-selection rules (Vienna, "
     "22 splits, common support).")
 
 # =============================================================== VII
@@ -691,7 +692,7 @@ Pp("The results support three parts of CAFU and do not support one. Selecting th
    "database is the most accurate in simulation but fails on the sparse real drives, and the 3D building model "
    "adds no significant accuracy over the UMa prior on real data.")
 Pp("The study has six limitations. First, in the simulator the operator's model has the same form as the true propagation, "
-   "which favours Rule 2. Second, real changes are emulated by hiding a site that existed, so the site record is the dataset's own "
+   "which favors Rule 2. Second, real changes are emulated by hiding a site that existed, so the site record is the dataset's own "
    "estimate, and real reconfigurations and faults could not be tested. Third, the real validation is outdoor only: "
    "the reports come from scanners on vehicles, so the indoor results rest on simulation. Fourth, 16 of the 17 real sites belong to one operator in one city, and with "
    "five regions the region-level test has little power. Fifth, the drive arms use a different model fill from "
@@ -706,11 +707,11 @@ Pp("The study has six limitations. First, in the simulator the operator's model 
 H1("Conclusion")
 Pp("We proposed a coverage-aware policy that updates a cellular fingerprint database per changed cell: the "
    "configuration delta for reconfigured cells, a calibrated propagation model for new cells, learning only where "
-   "unlabelled reports cover the new cell, and drive requests elsewhere. With thresholds set on development cities "
+   "unlabeled reports cover the new cell, and drive requests elsewhere. With thresholds set on development cities "
    "with mixed users, the policy is the most accurate label-free option in simulation after a new site, for "
    "outdoor and mixed users and on fresh cities, and is equivalent to a re-survey after a reconfiguration. On real "
    "data it restores availability and lowers the median error at site level, without region-level significance. "
-   "Unlabelled drives covered a median of 4% of new-cell service areas, too little for learning, and coverage-gap "
+   "Unlabeled drives covered a median of 4% of new-cell service areas, too little for learning, and coverage-gap "
    "drive planning was no better than random roads. Future work should test real reconfigurations with handset "
    "reports and timestamps, test the coverage gate on real data dense enough to trigger it, and use 6G ISAC "
    "sensing to detect environment changes that have no configuration record [@elnisac].")
