@@ -30,6 +30,13 @@ INDEX_TERMS = ("Cellular positioning, fingerprinting, location-based services, m
                "propagation modeling, radio map, received signal strength, seamless positioning.")
 
 REFS = {
+    "elnbook14": "A. Elnashar, M. A. El-Saidny, and M. R. Sherif, \u2039Design, Deployment and Performance of 4G-LTE Networks: A Practical Approach\u203a. Chichester, U.K.: Wiley, 2014, doi: 10.1002/9781118703434.",
+    "elnbook18": "A. Elnashar and M. A. El-Saidny, \u2039Practical Guide to LTE-A, VoLTE and IoT: Paving the Way Towards 5G\u203a. Chichester, U.K.: Wiley, 2018, doi: 10.1002/9781119063407.",
+    "elnlte13": "A. Elnashar and M. A. El-Saidny, \u201cLooking at LTE in practice: A performance analysis of the LTE system based on field test results,\u201d IEEE Veh. Technol. Mag., vol. 8, no. 3, pp. 81\u201392, Sep. 2013, doi: 10.1109/MVT.2013.2268334.",
+    "elnainative": "A. Elnashar, M. Bin Shakar, H. Otrok, A. Mourad, S. Naser, and S. Muhaidat, \u201cAI-native 6G networks: A comprehensive survey on architecture, enabling technologies, functional capabilities, and the path to autonomous connectivity,\u201d IEEE Open J. Commun. Soc., vol. 7, pp. 14092\u201314119, 2026, doi: 10.1109/OJCOMS.2026.3742848.",
+    "elncmwave": "A. Elnashar, S. Naser, E. Bahingayi, B. Alyas, S. Muhaidat, and M. Uysal, \u201cBridging mid-band and upper mid-band: A comprehensive coverage and capacity evaluation of 6G at 7 GHz cmWave versus 5G NR at 3.5 GHz,\u201d IEEE Open J. Commun. Soc., vol. 7, pp. 10404\u201310426, 2026, doi: 10.1109/OJCOMS.2026.3725774.",
+    "elnisac": "A. Elnashar, M. Bin Shakar, and S. Muhaidat, \u201cIntegrated sensing and communication in 6G: A comprehensive survey of use cases, enabling technologies, standardization roadmap, and monetization frameworks,\u201d IEEE Open J. Commun. Soc., vol. 7, pp. 7898\u20137920, 2026, doi: 10.1109/OJCOMS.2026.3712109.",
+    "elnisacwp": "A. Elnashar, \u201cIntegrated sensing and communication in 6G: e&\u2019s perspective on strategic applications, monetization potential, and global roadmap,\u201d e& UAE, white paper, Jan. 2026. [Online]. Available: https://www.eand.ae/content/dam/eand/assets/docs/general/isac-6g-whitepaper.pdf",
     "bahl": "P. Bahl and V. N. Padmanabhan, “RADAR: An in-building RF-based user location and tracking system,” in Proc. IEEE INFOCOM, Tel Aviv, Israel, Mar. 2000, vol. 2, pp. 775–784.",
     "ts38305": "3GPP, “NG Radio Access Network (NG-RAN); Stage 2 functional specification of user equipment (UE) positioning in NG-RAN,” TS 38.305.",
     "ts36305": "3GPP, “Evolved Universal Terrestrial Radio Access Network (E-UTRAN); Stage 2 functional specification of user equipment (UE) positioning in E-UTRAN,” TS 36.305.",
@@ -94,10 +101,11 @@ Pp("Cellular operators must locate users where global navigation satellite syste
    "field trials report errors from about 20 m to a few hundred metres depending on density and data "
    "[@zhangfield], [@lilei], [@pan].")
 Pp("The database is valid only for the network on which it was recorded. Operators add sites, change antenna tilt "
-   "(the vertical pointing angle of the beam) and azimuth (its horizontal direction), and adjust transmit power. "
+   "(the vertical pointing angle of the beam) and azimuth (its horizontal direction), and adjust transmit power "
+   "as part of routine network design and optimization [@elnbook14], [@elnbook18]. "
    "After such a change, stored values no longer match what users measure, and a new cell is missing from the "
    "database. The usual repair is a drive test, in which a vehicle with a scanner and a satellite receiver "
-   "measures the area again. Drive tests cost time and money, which is why 3GPP introduced minimization of drive "
+   "measures the area again, as in operator field campaigns [@elnlte13]. Drive tests cost time and money, which is why 3GPP introduced minimization of drive "
    "tests (MDT), a function that collects measurement reports from ordinary user equipment (UE) [@ts37320], "
    "[@hapsari]. MDT reports often lack a trusted position; we call them unlabelled.")
 Pp("Work on fingerprint updating usually applies one technique to every change: a propagation model, learning "
@@ -169,7 +177,9 @@ H2("Radio Maps, Propagation Models and Twins")
 Pp("Radio map estimation interpolates signal strength from spatial measurements [@romero]; RadioUNet predicts "
    "maps from building layouts with a U-Net, a convolutional encoder and decoder with skip connections [@levie], "
    "[@unet]. Ray tracing, now differentiable [@sionna], can be calibrated against measurements [@hoydis], and is "
-   "the core of many network digital-twin proposals [@khan]. Channel charting learns user geometry without "
+   "the core of many network digital-twin proposals [@khan]; AI-native 6G architectures expect such models to be "
+   "maintained by the network itself [@elnainative]. Measurement-calibrated propagation models are also used to "
+   "compare coverage across 5G and 6G bands [@elncmwave]. Channel charting learns user geometry without "
    "labels [@studer]. Our propagation model is far simpler (3GPP urban macro path loss with a building-crossing "
    "term) and we do not call it a digital twin; the policy can use any model that predicts RSRP from a "
    "configuration record.")
@@ -577,7 +587,8 @@ Pp("The study has five limitations. First, the simulator's model shares the trut
    "five regions the region-level test has little power. Fifth, the drive arms use a different model fill from "
    "Rule 2, which limits comparison between Tables {tab:real} and {tab:drive}. Building changes are outside the "
    "scope: an earlier test that used an oracle building footprint measured the value of a perfect building "
-   "detector, not of any sensing method, and is not reported here.")
+   "detector, not of any sensing method, and is not reported here. Integrated sensing and communication (ISAC) "
+   "in 6G could supply such environment updates from the network itself [@elnisac], [@elnisacwp].")
 
 # =============================================================== VIII
 H1("Conclusion")
@@ -589,7 +600,8 @@ Pp("We proposed a coverage-aware policy that updates a cellular fingerprint data
    "misses a learning gain. On real data it restores availability and lowers the median error at site level, "
    "without region-level significance. Unlabelled drives covered a median of 4% of new-cell service areas, and "
    "coverage-gap drive planning was no better than random roads. Future work should test real reconfigurations "
-   "with handset reports and timestamps, and set the learning threshold on realistic user mixes.")
+   "with handset reports and timestamps, set the learning threshold on realistic user mixes, and use 6G ISAC "
+   "sensing to detect environment changes that have no configuration record [@elnisac].")
 
 H1("Data and Code Availability")
 Pp("All data are public or simulated; no operator data are used. The simulator, policy, experiment scripts, "

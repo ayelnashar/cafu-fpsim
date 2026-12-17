@@ -190,7 +190,7 @@ def reference(r, n):
         head, tail = r.split("\u201d", 1)
         st = re.match(r"\s*(in )?", tail).end(); e = VENUE_END.search(tail, st)
         v = tail[st:e.start()] if e else ""
-        if v and not re.match(r"(arXiv|TS |TR |Open|data)", v):
+        if v and not re.match(r"(arXiv|TS |TR |Open|data)", v) and "white paper" not in v:
             parts = [(head + "\u201d" + tail[:st], False), (v, True), (tail[e.start():], False)]
         else:
             parts = [(r, False)]
