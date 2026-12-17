@@ -69,6 +69,7 @@ fig, axs = plt.subplots(2, 1, figsize=(W, 4.6))
 cdf_panel(axs[0], "E1", {"stale": ("Stale DB", "#7f7f7f", ":", 1.1),
                          "cm_delta": ("Raw delta everywhere", C[3], "-.", 1.0),
                          "twin": ("Model everywhere", C[0], "--", 1.0),
+                         "twin_pseudo_unet": ("Model + U-Net always", C[5], (0, (5, 1.5, 1, 1.5)), 1.0),
                          "cafu": ("CAFU (proposed)", "black", "-", 1.7),
                          "resurvey_full": ("Whole-grid re-survey", C[2], "-", 0.9)}, "(a) New site (E1)")
 cdf_panel(axs[1], "E4", {"stale": ("Stale DB", "#7f7f7f", ":", 1.1),
@@ -78,25 +79,33 @@ cdf_panel(axs[1], "E4", {"stale": ("Stale DB", "#7f7f7f", ":", 1.1),
 fig.subplots_adjust(hspace=0.55)
 save(fig, "fig3_sim_cdf.png")
 
-# ------------------------------------------------ per-city difference: fixed policy minus CAFU (simulated)
-rows = json.load(open(f"{RES}/v6_main.json"))
-fig, axs = plt.subplots(1, 2, figsize=(W, 2.5), gridspec_kw={"width_ratios": [4, 2]}, sharey=True)
-for ax, exp, arms, tag in ((axs[0], "E1", [("cm_delta", "Raw\ndelta"), ("twin", "Model"), ("twin_pseudo", "Model\n+GP"), ("twin_pseudo_unet", "Model\n+U-Net")], "(a) New site (E1)"),
-                           (axs[1], "E4", [("cm_delta", "Raw\ndelta"), ("twin", "Model")], "(b) Reconfig. (E4)")):
-    rr = [r for r in rows if r["exp"] == exp]
-    for j, (k, lab) in enumerate(arms):
-        d = np.array([r["results"][k]["p50"] - r["results"]["cafu"]["p50"] for r in rr])
-        x = j + np.linspace(-0.18, 0.18, len(d))
-        ax.scatter(x, d, s=9, color=C[0], edgecolors="black", linewidths=0.3, zorder=3)
-        ax.plot([j - 0.3, j + 0.3], [d.mean()] * 2, color="black", lw=1.4, zorder=4)
-    ax.axhline(0, color="black", lw=0.6)
-    ax.set_xticks(range(len(arms))); ax.set_xticklabels([l for _, l in arms], fontsize=6.8)
-    ax.tick_params(axis="x", which="both", top=False)
-    ax.set_xlim(-0.6, len(arms) - 0.4)
-    ax.text(0.5, -0.30, tag, transform=ax.transAxes, ha="center", fontsize=8)
-axs[0].set_ylabel("Error of fixed policy minus CAFU (m)")
-fig.subplots_adjust(wspace=0.08)
-save(fig, "fig4_sim_percity.png")
+# ------------------------------------------------ Fig. 4: gap to the best label-free policy, five simulated settings
+# (from scripts/regret_v6.py -> results/v6/regret.json; simulated data only)
+RG = json.load(open(f"{V6}/regret.json"))
+SET = RG["settings"]; XL = ["E1\n3000", "E1\n300", "E4", "E1\n3000", "E4"]
+ARMS4 = [("cm_delta", "Raw delta everywhere", C[3], "s"), ("twin", "Model everywhere", C[0], "D"),
+         ("twin_pseudo", "Model + GP always", C[4], "v"), ("twin_pseudo_unet", "Model + U-Net always", C[5], "^"),
+         ("cafu", "CAFU (proposed)", "black", "o")]
+YMAX = 12.0
+fig, ax = plt.subplots(figsize=(W, 2.6))
+for j, (k, lab, col, mk) in enumerate(ARMS4):
+    off = (j - 2) * 0.13
+    for i, st in enumerate(SET):
+        v = RG["regret"][st][k]
+        if v > YMAX:
+            ax.plot(i + off, YMAX - 0.45, marker=mk, ms=4.2, color=col, mec="black", mew=0.4, zorder=4)
+            ax.text(i + off, YMAX - 1.25, f"{v:.0f} m (off scale)", ha="center", va="top", fontsize=5.6, rotation=90)
+        else:
+            ax.plot(i + off, v, marker=mk, ms=4.2 if k != "cafu" else 4.8, color=col, mec="black", mew=0.4, zorder=4,
+                    ls="none", label=lab if i == 0 else None)
+ax.axvline(2.5, color="black", lw=0.6)
+ax.text(1.0, 1.02, "Outdoor test users", transform=ax.get_xaxis_transform(), ha="center", fontsize=7)
+ax.text(3.5, 1.02, "40% indoor test users", transform=ax.get_xaxis_transform(), ha="center", fontsize=7)
+ax.set_xticks(range(len(SET))); ax.set_xticklabels(XL, fontsize=7); ax.tick_params(axis="x", which="both", top=False)
+ax.set_xlim(-0.5, len(SET) - 0.5); ax.set_ylim(-0.4, YMAX)
+ax.set_ylabel("Gap to best label-free policy (m)")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), fontsize=6.2, ncol=3, handletextpad=0.3, borderpad=0.35, labelspacing=0.3, columnspacing=0.8)
+save(fig, "fig4_sim_regret.png")
 
 # ------------------------------------------------ learning gain vs coverage
 kg = pd.read_csv(f"{V6}/kappa_vs_gain.csv")

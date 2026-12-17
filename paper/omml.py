@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 
 GREEK = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "eta": "η",
          "theta": "θ", "kappa": "κ", "lambda": "λ", "mu": "μ", "rho": "ρ", "sigma": "σ", "tau": "τ",
-         "phi": "φ", "Delta": "Δ", "Sigma": "Σ", "omega": "ω", "xi": "ξ", "nu": "ν", "pi": "π", "chi": "χ", "psi": "ψ", "zeta": "ζ"}
+         "phi": "φ", "Delta": "Δ", "Sigma": "Σ", "omega": "ω", "xi": "ξ", "nu": "ν", "pi": "π", "chi": "χ", "psi": "ψ", "zeta": "ζ", "Pi": "Π"}
 SYM = {"le": "≤", "ge": "≥", "times": "×", "cdot": "⋅", "in": "∈", "minus": "−", "pm": "±",
        "neq": "≠", "to": "→", "approx": "≈", "leftarrow": "←", "ldots": "…", "infty": "∞", "notin": "∉",
        "setminus": "∖", "cup": "∪", "cap": "∩", "subset": "⊂", "forall": "∀", "propto": "∝"}
