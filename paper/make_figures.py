@@ -29,33 +29,8 @@ def save(fig, n):
 from matplotlib.patches import Rectangle
 V6 = f"{RES}/v6"
 S7 = json.load(open(f"{RES}/v7/summary_v7.json")); CN = f"cafu_k{S7['kappa0_mixed']:g}"; CO = f"cafu_k{S7['kappa0_outdoor']:g}"
-# ------------------------------------------------ Fig. 1: CAFU flow
-fig = plt.figure(figsize=(W, 3.2)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 10); ax.set_ylim(0, 9.2); ax.axis("off")
-def box(x, y, w, h, t, fc="white", fs=6.2, lw=0.7, ls="-"):
-    ax.add_patch(Rectangle((x, y), w, h, fc=fc, ec="black", lw=lw, ls=ls))
-    ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=fs, linespacing=1.15)
-def arr(x0, y0, x1, y1, txt=None, dx=0.12):
-    ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=6.5, lw=0.7, color="black", shrinkA=0, shrinkB=0))
-    if txt: ax.text((x0 + x1) / 2 + dx, (y0 + y1) / 2, txt, fontsize=5.6, va="center", ha="left" if dx >= 0 else "right")
-X = [0.3, 2.75, 5.2, 7.65]; BW = 2.05
-for x, t in zip(X, ["Old fingerprint\nDB (labeled)", "Configuration\nchange record", "3D building\nmodel", "Unlabeled UE\nreports (MDT)"]):
-    box(x, 7.95, BW, 0.95, t, fc="#ededed")
-BUS = 7.45
-for x in X:
-    ax.plot([x + BW / 2] * 2, [7.95, BUS], color="black", lw=0.7); ax.plot(x + BW / 2, BUS, "o", ms=2.2, color="black")
-ax.plot([X[0] + BW / 2, X[3] + BW / 2], [BUS, BUS], color="black", lw=0.7)
-arr(5.0, BUS, 5.0, 6.95)
-box(0.3, 6.15, 9.4, 0.8, "For each changed cell $c$: which change type?", fc="#fbe3d3")
-arr(2.5, 6.15, 2.5, 5.45, "reconfigured", dx=0.12); arr(7.2, 6.15, 7.2, 5.45, "new", dx=0.12)
-box(0.3, 4.45, 4.4, 1.0, "Rule 1: raw configuration delta\n(keeps stored shadowing)", fc="#fbe3d3")
-box(5.3, 4.45, 4.4, 1.0, "Rule 2: calibrated propagation model;\ncompute MDT coverage $\\kappa_c$", fc="#fbe3d3")
-arr(6.3, 4.45, 6.3, 3.7, "$\\kappa_c \\geq \\kappa_0$", dx=-0.12); arr(8.7, 4.45, 8.7, 3.7, "$\\kappa_c < \\kappa_0$", dx=0.12)
-box(5.3, 2.85, 1.95, 0.85, "Residual\nlearning", fc="#fbe3d3", fs=5.9)
-box(7.75, 2.85, 1.95, 0.85, "Drive request\n(coverage gaps)", fc="#d8efe6", fs=5.9)
-arr(2.5, 4.45, 2.5, 2.0); arr(6.3, 2.85, 6.3, 2.0); arr(8.7, 2.85, 8.7, 2.0)
-box(0.3, 1.2, 9.4, 0.8, "Verification gate ($\\rho \\leq \\tau$) and installation of the updated DB", fc="white")
-ax.text(5.0, 0.6, "Unreported faults: drift monitor $\\rightarrow$ estimated change $\\rightarrow$ Rule 1 path", ha="center", fontsize=5.8, style="italic")
-save(fig, "fig1_framework.png")
+# ------------------------------------------------ Fig. 1: CAFU framework (separate script, vector + 600 dpi)
+import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "paper", "fig1_framework.py")], check=True)
 
 # ------------------------------------------------ CDFs (simulated, cities 500-511): two panels, few curves
 def cdf_panel(ax, exp, meth, tag):
