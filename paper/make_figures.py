@@ -23,7 +23,7 @@ plt.rcParams.update({"font.family": "serif", "font.serif": ["Liberation Serif"],
                      "legend.framealpha": 1.0, "patch.linewidth": 0.6, "savefig.facecolor": "white"})
 W = 3.5
 def save(fig, n):
-    fig.savefig(os.path.join(OUT, n), dpi=300, bbox_inches="tight"); plt.close(fig)
+    fig.savefig(os.path.join(OUT, n), dpi=600, bbox_inches="tight"); plt.close(fig)
 
 
 from matplotlib.patches import Rectangle
@@ -36,7 +36,6 @@ def box(x, y, w, h, t, fc="white", fs=6.2, lw=0.7, ls="-"):
 def arr(x0, y0, x1, y1, txt=None, dx=0.12):
     ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=6.5, lw=0.7, color="black", shrinkA=0, shrinkB=0))
     if txt: ax.text((x0 + x1) / 2 + dx, (y0 + y1) / 2, txt, fontsize=5.6, va="center", ha="left" if dx >= 0 else "right")
-ax.add_patch(Rectangle((0.05, 0.05), 9.9, 9.1, fc="none", ec="black", lw=0.9))
 X = [0.3, 2.75, 5.2, 7.65]; BW = 2.05
 for x, t in zip(X, ["Old fingerprint\nDB (labelled)", "Configuration\nchange record", "3D building\nmodel", "Unlabelled UE\nreports (MDT)"]):
     box(x, 7.95, BW, 0.95, t, fc="#ededed")
@@ -57,22 +56,47 @@ box(0.3, 1.2, 9.4, 0.8, "Verification gate ($\\rho \\leq \\tau$) and installatio
 ax.text(5.0, 0.6, "Unreported faults: drift monitor $\\rightarrow$ estimated change $\\rightarrow$ Rule 1 path", ha="center", fontsize=5.8, style="italic")
 save(fig, "fig1_framework.png")
 
-# ------------------------------------------------ CDFs (simulated, cities 500-511)
-def cdf(exp, meth, name):
-    fig, ax = plt.subplots(figsize=(W, 2.3))
-    sty = {"resurvey_full": "--", "cafu": "-"}
-    for i, (m, lab) in enumerate(meth.items()):
+# ------------------------------------------------ CDFs (simulated, cities 500-511): two panels, few curves
+def cdf_panel(ax, exp, meth, tag):
+    for m, (lab, col, ls, lw) in meth.items():
         e = np.concatenate([np.load(f"{RES}/{exp}_v6_seed{s}_errors.npz")[m] for s in range(500, 512)])
         e = np.sort(e[np.isfinite(e)])
-        ax.plot(e, np.arange(1, len(e) + 1) / len(e), color=("black" if m == "cafu" else C[i]),
-                lw=(1.6 if m == "cafu" else 1.0), ls=sty.get(m, "-"), label=lab)
-    ax.set_xscale("log"); ax.set_xlim(2, 1000); ax.set_ylim(0, 1); ax.set_xticks([2, 10, 100, 1000]); ax.set_xticklabels(["2", "10", "100", "1000"])
-    ax.set_xlabel("Positioning error (m)"); ax.set_ylabel("Empirical CDF"); ax.legend(loc="lower right")
-    save(fig, name)
-cdf("E1", {"stale": "Stale DB", "cm_delta": "Raw configuration delta everywhere", "twin": "Propagation model everywhere",
-           "twin_pseudo_unet": "Model + U-Net always", "resurvey_full": "Whole-grid re-survey", "cafu": "CAFU (proposed)"}, "fig3_sim_E1_cdf.png")
-cdf("E4", {"stale": "Stale DB", "twin": "Propagation model everywhere", "twin_pseudo": "Model + GP always",
-           "resurvey_full": "Whole-grid re-survey", "cafu": "CAFU (= raw delta here)"}, "fig4_sim_E4_cdf.png")
+        ax.plot(e, np.arange(1, len(e) + 1) / len(e), color=col, ls=ls, lw=lw, label=lab)
+    ax.set_xlim(0, 100); ax.set_ylim(0, 1); ax.set_xlabel("Positioning error (m)"); ax.set_ylabel("Empirical CDF")
+    ax.legend(loc="lower right", fontsize=6.3)
+    ax.text(0.5, -0.36, tag, transform=ax.transAxes, ha="center", fontsize=8)
+fig, axs = plt.subplots(2, 1, figsize=(W, 4.6))
+cdf_panel(axs[0], "E1", {"stale": ("Stale DB", "#7f7f7f", ":", 1.1),
+                         "cm_delta": ("Raw delta everywhere", C[3], "-.", 1.0),
+                         "twin": ("Model everywhere", C[0], "--", 1.0),
+                         "cafu": ("CAFU (proposed)", "black", "-", 1.7),
+                         "resurvey_full": ("Whole-grid re-survey", C[2], "-", 0.9)}, "(a) New site (E1)")
+cdf_panel(axs[1], "E4", {"stale": ("Stale DB", "#7f7f7f", ":", 1.1),
+                         "twin": ("Model everywhere", C[0], "--", 1.0),
+                         "cafu": ("CAFU (proposed)", "black", "-", 1.7),
+                         "resurvey_full": ("Whole-grid re-survey", C[2], "--", 1.0)}, "(b) Reconfiguration (E4)")
+fig.subplots_adjust(hspace=0.55)
+save(fig, "fig3_sim_cdf.png")
+
+# ------------------------------------------------ per-city difference: fixed policy minus CAFU (simulated)
+rows = json.load(open(f"{RES}/v6_main.json"))
+fig, axs = plt.subplots(1, 2, figsize=(W, 2.5), gridspec_kw={"width_ratios": [4, 2]}, sharey=True)
+for ax, exp, arms, tag in ((axs[0], "E1", [("cm_delta", "Raw\ndelta"), ("twin", "Model"), ("twin_pseudo", "Model\n+GP"), ("twin_pseudo_unet", "Model\n+U-Net")], "(a) New site (E1)"),
+                           (axs[1], "E4", [("cm_delta", "Raw\ndelta"), ("twin", "Model")], "(b) Reconfig. (E4)")):
+    rr = [r for r in rows if r["exp"] == exp]
+    for j, (k, lab) in enumerate(arms):
+        d = np.array([r["results"][k]["p50"] - r["results"]["cafu"]["p50"] for r in rr])
+        x = j + np.linspace(-0.18, 0.18, len(d))
+        ax.scatter(x, d, s=9, color=C[0], edgecolors="black", linewidths=0.3, zorder=3)
+        ax.plot([j - 0.3, j + 0.3], [d.mean()] * 2, color="black", lw=1.4, zorder=4)
+    ax.axhline(0, color="black", lw=0.6)
+    ax.set_xticks(range(len(arms))); ax.set_xticklabels([l for _, l in arms], fontsize=6.8)
+    ax.tick_params(axis="x", which="both", top=False)
+    ax.set_xlim(-0.6, len(arms) - 0.4)
+    ax.text(0.5, -0.30, tag, transform=ax.transAxes, ha="center", fontsize=8)
+axs[0].set_ylabel("Error of fixed policy minus CAFU (m)")
+fig.subplots_adjust(wspace=0.08)
+save(fig, "fig4_sim_percity.png")
 
 # ------------------------------------------------ learning gain vs coverage
 kg = pd.read_csv(f"{V6}/kappa_vs_gain.csv")

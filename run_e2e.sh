@@ -15,6 +15,7 @@
 # Environment:
 #   VIENNA_ROOT  path to the extracted Vienna 4G/5G Drive-Test Dataset (needed by the 'real' stage)
 #   JOBS         parallel workers for simulation (default 2)
+#   JISPIN_TEMPLATE  path to the IEEE J-ISPIN Word template; the paper stage then also builds paper/manuscript_jispin.docx
 set -euo pipefail
 cd "$(dirname "$0")"
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
@@ -108,6 +109,7 @@ stage_paper() {
   log "paper"
   python3 paper/make_figures.py
   (cd paper && [ -d node_modules/docx ] || npm install --silent docx >/dev/null; python3 build.py manuscript.docx)
+  if [ -n "${JISPIN_TEMPLATE:-}" ]; then python3 paper/build_jispin.py "$JISPIN_TEMPLATE" paper/manuscript_jispin.docx; fi
 }
 
 stage_quick() {

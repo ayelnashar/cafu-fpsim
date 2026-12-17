@@ -9,25 +9,25 @@ AFFIL = "Khalifa University, Abu Dhabi, United Arab Emirates"
 CORR = "Corresponding author: Ayman Elnashar (e-mail: ayman.elnashar@ku.ac.ae)."
 
 ABSTRACT = (
-    "Fingerprint positioning in cellular networks locates a user by matching measured signal strengths "
-    "against a database recorded at known places. When a site is added or an antenna is re-steered, the "
-    "database becomes outdated, and operators usually repair it with a new drive test. Existing update methods "
-    "apply one technique everywhere, for example a propagation model or learning from unlabelled user reports. "
-    "We propose a coverage-aware update policy (CAFU) that chooses the update per changed cell. A reconfigured "
-    "cell receives the change in antenna gain and power from the configuration record. A new cell receives a "
-    "calibrated propagation-model prediction, and learning from unlabelled reports is allowed only when those "
-    "reports cover the cell's predicted service area; uncovered areas become requests for short labelled drives. "
-    "Thresholds were frozen on development cities before testing. In simulation with outdoor users, CAFU is "
-    "the best or statistically tied with the best label-free policy after both a new site and a reconfiguration, "
-    "whereas each fixed policy falls behind in one of them; after a reconfiguration it is equivalent to a "
-    "re-survey within 1 m. With 40% indoor users, always learning is 6.1 m better after a new site, which the "
-    "frozen threshold misses. On a public drive-test dataset from Vienna with a hidden site, CAFU restores "
-    "availability at all 17 sites and lowers the median error by 16.6 m (site level, p = 0.045); the region-level "
-    "test is not significant. Later drives cover a median of 4% of a new cell's service area, so unlabelled "
-    "learning cannot help there, and coverage-gap drive planning is not better than random roads.")
+    "Network-side positioning is needed where satellite positioning is unavailable to the network, such as "
+    "indoors, in street canyons and in emergency calls. Cellular fingerprinting serves this need, "
+    "but its radio map becomes outdated whenever a site is added or an antenna "
+    "re-steered, and is usually repaired by a drive test. We propose a coverage-aware fingerprint update policy (CAFU) that, "
+    "unlike existing methods that apply one technique everywhere, selects the update for each changed cell. "
+    "A reconfigured cell receives the commanded antenna-gain and power change; a new cell receives a calibrated "
+    "propagation-model prediction; learning from unlabelled user reports is admitted only when a label-free "
+    "coverage statistic shows that the reports cover the cell's service area; and uncovered areas become "
+    "requests for short labelled drives. All thresholds were frozen on development cities before testing. "
+    "In simulation with outdoor users, CAFU is best or statistically tied with the best label-free policy "
+    "after both a new site and a reconfiguration, whereas every fixed policy falls behind in one, and "
+    "after a reconfiguration it matches a re-survey within 1 m. With 40% indoor users, always "
+    "learning is 6.1 m better after a new site, which the frozen threshold misses. On a public drive-test "
+    "dataset from Vienna with a hidden site, CAFU restores availability at all 17 sites and lowers "
+    "the median error by 16.6 m at site level ($p = 0.045$), but not significantly at region level. Later drives "
+    "cover a median of 4% of a new cell's service area, which explains why unlabelled learning fails.")
 
 INDEX_TERMS = ("Cellular positioning, fingerprinting, location-based services, minimization of drive tests, "
-               "propagation modelling, radio map update, received signal strength.")
+               "propagation modeling, radio map, received signal strength, seamless positioning.")
 
 REFS = {
     "bahl": "P. Bahl and V. N. Padmanabhan, “RADAR: An in-building RF-based user location and tracking system,” in Proc. IEEE INFOCOM, Tel Aviv, Israel, Mar. 2000, vol. 2, pp. 775–784.",
@@ -60,13 +60,13 @@ REFS = {
     "berlin": "R. Hernangómez et al., “Berlin V2X: A machine learning dataset from multiple vehicles and radio access technologies,” in Proc. IEEE 97th Veh. Technol. Conf. (VTC2023-Spring), 2023.",
     "anagnostopoulos": "G. G. Anagnostopoulos and A. Kalousis, “A reproducible comparison of RSSI fingerprinting localization methods using LoRaWAN,” arXiv:1908.05085, 2019.",
     "tr38901": "3GPP, “Study on channel model for frequencies from 0.5 to 100 GHz,” TR 38.901.",
-    "cost231": "E. Damosso, Ed., Digital Mobile Radio Towards Future Generation Systems: COST 231 Final Report. Brussels, Belgium: European Commission, 1999.",
-    "rasmussen": "C. E. Rasmussen and C. K. I. Williams, Gaussian Processes for Machine Learning. Cambridge, MA, USA: MIT Press, 2006.",
+    "cost231": "E. Damosso, Ed., \u2039Digital Mobile Radio Towards Future Generation Systems: COST 231 Final Report\u203a. Brussels, Belgium: European Commission, 1999.",
+    "rasmussen": "C. E. Rasmussen and C. K. I. Williams, \u2039Gaussian Processes for Machine Learning\u203a. Cambridge, MA, USA: MIT Press, 2006.",
     "unet": "O. Ronneberger, P. Fischer, and T. Brox, “U-Net: Convolutional networks for biomedical image segmentation,” in Proc. Med. Image Comput. Comput.-Assist. Intervent. (MICCAI), LNCS 9351, 2015, pp. 234–241.",
     "newson": "P. Newson and J. Krumm, “Hidden Markov map matching through noise and sparseness,” in Proc. 17th ACM SIGSPATIAL Int. Conf. Adv. Geogr. Inf. Syst., 2009, pp. 336–343.",
     "bkm": "City of Vienna, “Baukörpermodell (building body model),” Open Government Data Austria, data.gv.at, CC BY 4.0.",
     "wilcoxon": "F. Wilcoxon, “Individual comparisons by ranking methods,” Biometrics Bull., vol. 1, no. 6, pp. 80–83, 1945.",
-    "good": "P. Good, Permutation, Parametric and Bootstrap Tests of Hypotheses, 3rd ed. New York, NY, USA: Springer, 2005.",
+    "good": "P. Good, \u2039Permutation, Parametric and Bootstrap Tests of Hypotheses\u203a, 3rd ed. New York, NY, USA: Springer, 2005.",
     "schuirmann": "D. J. Schuirmann, “A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability,” J. Pharmacokinet. Biopharm., vol. 15, no. 6, pp. 657–680, 1987.",
     "clopper": "C. J. Clopper and E. S. Pearson, “The use of confidence or fiducial limits illustrated in the case of the binomial,” Biometrika, vol. 26, no. 4, pp. 404–413, 1934.",
 }
@@ -83,14 +83,16 @@ def ALG(title, lines): B.append(("alg", title, lines))
 
 # =============================================================== I
 H1("Introduction")
-Pp("Cellular operators locate users for emergency calls, network analytics and location-based services (LBS). "
-   "Global navigation satellite systems are accurate outdoors, but their fixes are not always available to the "
-   "network, so radio-based methods remain in use [@ts38305], [@ts36305]. Fingerprint positioning is one of them. "
-   "A database stores, for each point of a grid, the reference signal received power (RSRP, the received power "
-   "of a cell's reference signal in dBm) of every cell heard there, and a user's measurement report is located "
-   "by finding the stored entries it most resembles [@bahl], [@mondal]. The method needs no timing hardware and "
-   "uses reports that handsets already send, and outdoor LTE field trials report errors from about 20 m to a "
-   "few hundred metres depending on density and data [@zhangfield], [@lilei], [@pan].")
+Pp("Cellular operators must locate users where global navigation satellite systems (GNSS) are unavailable to "
+   "the network: indoors, in street canyons, and whenever a handset does not report its satellite fix, as in many "
+   "emergency calls. Radio-based network positioning covers these cases and enables seamless service between "
+   "outdoor and indoor environments [@ts38305], [@ts36305]. Fingerprint positioning is one such method. A radio "
+   "map stores, for each point of a grid, the reference signal received power (RSRP, the received power of a "
+   "cell's reference signal in dBm) of every cell heard there, and a user's measurement report is located by "
+   "finding the stored entries it most resembles [@bahl], [@mondal]. The method needs no timing hardware and "
+   "works for every handset, indoors or outdoors, because it uses reports that handsets already send; outdoor LTE "
+   "field trials report errors from about 20 m to a few hundred metres depending on density and data "
+   "[@zhangfield], [@lilei], [@pan].")
 Pp("The database is valid only for the network on which it was recorded. Operators add sites, change antenna tilt "
    "(the vertical pointing angle of the beam) and azimuth (its horizontal direction), and adjust transmit power. "
    "After such a change, stored values no longer match what users measure, and a new cell is missing from the "
@@ -99,29 +101,34 @@ Pp("The database is valid only for the network on which it was recorded. Operato
    "tests (MDT), a function that collects measurement reports from ordinary user equipment (UE) [@ts37320], "
    "[@hapsari]. MDT reports often lack a trusted position; we call them unlabelled.")
 Pp("Work on fingerprint updating usually applies one technique to every change: a propagation model, learning "
-   "from unlabelled reports, or crowdsourced relabelling [@viel], [@chahoud], [@huang], [@chiu]. We found in a "
-   "preliminary benchmark that no single technique is best for all change types. After a reconfiguration of "
-   "existing cells, adding the commanded change in antenna gain to the stored values is as good as a new survey, "
-   "and a propagation model is worse. After a new site, the stored values are empty for the new cells, so a model "
-   "is needed. Learning from unlabelled reports helps only when those reports cover the new cell's service area, "
-   "which on real data they rarely do. These observations suggest a policy that decides, per changed cell, which "
-   "information can update it and where labelled measurements are still needed.")
-Pp("This paper proposes and tests such a policy. Its contributions are the following.")
+   "from unlabelled reports, or crowdsourced relabelling [@viel], [@chahoud], [@huang], [@chiu]. In a preliminary "
+   "benchmark we found that no single technique is best for all change types. After a reconfiguration of existing "
+   "cells, adding the commanded change in antenna gain to the stored values is as good as a new survey, while a "
+   "propagation model is worse because it discards the measured shadowing. After a new site, the new cells have "
+   "no stored values, so a model is needed. Learning from unlabelled reports helps only when those reports cover "
+   "the new cell's service area, which on real data they rarely do.")
+Pp("The novelty of this paper is to treat fingerprint maintenance as a per-cell decision rather than a single "
+   "estimator. To our knowledge, no previous fingerprint-update method (i) selects the update operator per changed "
+   "cell from the change type in the configuration record, (ii) decides from unlabelled data alone whether "
+   "learning from those data is admissible, through an explicit coverage statistic, or (iii) turns the cells that "
+   "fail this test into a ranked request for labelled measurements. The contributions are the following.")
 BUL([
-    "A coverage-aware fingerprint update policy (CAFU) with three rules: the configuration delta for reconfigured "
-    "cells, a calibrated propagation model for new cells, and residual learning from unlabelled reports only when "
-    "an MDT coverage statistic exceeds a threshold. Cells that fail the test generate drive requests ranked by "
-    "coverage gaps and historical traffic. All thresholds are fixed on development data before testing.",
-    "A formulation of fingerprint updating as a choice of update operator per cell under a labelled-measurement "
-    "budget, and the MDT coverage statistic, which can be computed from unlabelled reports alone.",
-    "An evaluation on simulated cities with known ground truth and on the public Vienna 4G/5G drive-test dataset "
-    "[@vienna] with chronological splits, against fixed policies, a cell identity (cell-ID) baseline and "
-    "re-survey upper bounds, with ablations of the learning step and a neural-network matcher. In simulation with outdoor users, CAFU is best or tied with the best label-free "
-    "policy for both change types. On real data it restores availability at every site and lowers the median error at site level; the "
-    "region-level test is not significant.",
-    "Negative results that bound the method: on real data, unlabelled reports cover a median of 4% of a new cell's "
-    "service area, residual learning gives no reliable gain, and coverage-gap drive planning is not better than "
-    "random roads.",
+    "1) A coverage-aware fingerprint update policy (CAFU) with three rules: the configuration delta for "
+    "reconfigured cells, a calibrated propagation model for new cells, and residual learning from unlabelled "
+    "reports only when an MDT coverage statistic exceeds a threshold. Cells that fail the test generate drive "
+    "requests ranked by coverage gaps and historical traffic, and every candidate passes a label-free "
+    "verification gate.",
+    "2) A formulation of fingerprint updating as a choice of update operator per cell under a "
+    "labelled-measurement budget, and the MDT coverage statistic $\\kappa_c$, which is computed from unlabelled "
+    "reports alone and predicts whether residual learning can be trusted.",
+    "3) A pre-registered evaluation: thresholds frozen on development cities, simulated test cities with known "
+    "ground truth and outdoor and indoor users, and the public Vienna 4G/5G drive-test dataset [@vienna] with "
+    "chronological splits. CAFU is compared with every fixed policy, a cell identity (cell-ID) baseline, a "
+    "neural-network matcher, ablations of the learning step and re-survey upper bounds.",
+    "4) Evidence on what does and does not work: CAFU is the only label-free policy that is best or tied with the "
+    "best after both change types for outdoor users and restores availability at every real site; residual "
+    "learning, coverage-gap drive planning and the frozen threshold for indoor users are reported as negative "
+    "results, with the coverage statistic explaining why learning fails on real data.",
 ])
 Pp("Section II reviews related work. Section III states the system model and the problem. Section IV presents "
    "CAFU. Section V describes the evaluation, Section VI the results and Section VII the limitations. Section VIII "
@@ -377,7 +384,8 @@ FIG("fig2_scenario_sim.png", "Simulated city 500 after a new site (E1). Shaded: 
     "new cells. Dots: unlabelled reports that hear a new cell, at their estimated positions. (a) 300 reports. "
     "(b) 3000 reports.")
 H2("New Site (E1, Simulated)")
-Pp("Table {tab:simres} and Fig. {fig:fig3_sim_E1_cdf} give the test results. CAFU reaches 28.7 m against 34.6 m for the stale database, a "
+Pp("Table {tab:simres} and Fig. {fig:fig3_sim_cdf}(a) give the test results, and Fig. {fig:fig4_sim_percity} shows "
+   "the per-city differences between each fixed policy and CAFU. CAFU reaches 28.7 m against 34.6 m for the stale database, a "
    "gain of 5.8 m in 11 of 12 cities ($p = 0.021$), and recovers 30% of the re-survey gain. It improves on the "
    "model applied everywhere by 1.4 m in all 12 cities ($p = 0.0005$); the difference comes from using Rule 1 "
    "instead of the model for the down-tilted neighbours. It improves on the raw configuration delta applied "
@@ -389,23 +397,26 @@ TAB("Median error (m) on simulated test cities 500 to 511 (mean over cities).",
     [["Stale database", "34.6", "24.9"], ["Cell-ID", "258.6", "319.1"], ["UMa prior", "95.3", "40.5"],
      ["Raw configuration delta everywhere", "38.7", "17.0"], ["Model everywhere", "30.1", "18.1"],
      ["Model + GP always", "29.0", "18.1"], ["Model + U-Net always", "27.8", "–"],
-     ["CAFU (proposed)", "28.7", "17.0"], ["Sparse GP, 50 labels", "40.3", "20.5"],
+     ["**CAFU (proposed)", "**28.7", "**17.0"], ["Sparse GP, 50 labels", "40.3", "20.5"],
      ["Scoped re-survey", "17.2", "18.1"], ["Whole-grid re-survey", "15.1", "17.0"],
      ["NN, equal-budget control", "30.4", "20.5"], ["NN, trained on updated DB", "23.5", "16.5"]],
     [2840, 1100, 1100],
     "E4 has no new cell, so residual learning does not run there. CAFU in E4 equals the raw delta by construction. "
     "NN: neural-network tile classifier (Section VI-D), trained on the model + U-Net database in E1 and on the model "
     "database in E4.", key="simres")
-FIG("fig3_sim_E1_cdf.png", "Error distribution after a new site (E1, simulated, 12 test cities pooled).")
+FIG("fig3_sim_cdf.png", "Error distributions on the simulated test cities (12 cities pooled) for the stale "
+    "database, the best fixed policies, CAFU and the whole-grid re-survey. (a) New site (E1). (b) Reconfiguration "
+    "(E4), where CAFU and the re-survey coincide.")
+FIG("fig4_sim_percity.png", "Median error of each fixed label-free policy minus that of CAFU, per simulated test "
+    "city (dots) and averaged over cities (bars); positive values mean CAFU is better. (a) New site (E1). "
+    "(b) Reconfiguration (E4); policies identical to CAFU in E4 are omitted.")
 H2("Reconfiguration (E4, Simulated)")
 Pp("With only reconfigured cells, CAFU applies Rule 1 and equals the raw configuration delta (17.0 m). It is "
    "1.1 m better than the model everywhere in all 12 cities ($p = 0.0005$). Against the whole-grid re-survey the "
    "mean difference is −0.06 m, and TOST with a 1 m margin gives a 90% interval of −0.46 to 0.34 m "
-   "($p = 0.0007$), so CAFU is equivalent to a re-survey within 1 m (Fig. {fig:fig4_sim_E4_cdf}). No fixed policy is best in both "
-   "events: the raw delta everywhere is worse than the stale database in E1, and the model everywhere is 1.1 m "
+   "($p = 0.0007$), so CAFU is equivalent to a re-survey within 1 m (Fig. {fig:fig3_sim_cdf}(b)). No fixed policy is best in both "
+   "events (Fig. {fig:fig4_sim_percity}): the raw delta everywhere is worse than the stale database in E1, and the model everywhere is 1.1 m "
    "behind in E4. CAFU is best or tied with the best in both.")
-FIG("fig4_sim_E4_cdf.png", "Error distribution after reconfiguration of existing cells (E4, simulated). CAFU "
-    "and the whole-grid re-survey overlap.")
 H2("Neural-Network Positioning")
 Pp("The NN matcher trained on the updated database reaches 23.5 m in E1, against 30.4 m for its equal-budget "
    "control, a gain of 6.9 m in all 12 cities ($p = 0.0005$). It is 15.2 m better than kNN on the raw "
@@ -418,17 +429,17 @@ Pp("The NN matcher trained on the updated database reaches 23.5 m in E1, against
    "The NN is a matcher that can use any updated database; it complements the update policy rather than "
    "replacing it.")
 H2("Report Volume, Mixed Users and Model Mismatch")
-Pp("Report volume. With 300 unlabelled reports (mean coverage 0.34), CAFU reaches 29.7 m and is the best "
+Pp("With only 300 unlabelled reports (mean coverage 0.34), CAFU reaches 29.7 m and is the best "
    "label-free policy in E1: 1.5 m better than the model everywhere (11 of 12 cities, $p = 0.001$), 2.6 m better "
    "than the U-Net always (12 of 12, $p = 0.0005$) and 3.5 m better than the GP always (12 of 12, $p = 0.0005$). At "
    "this volume, learning always lowers accuracy, and the policy avoids it.")
-Pp("Mixed users. With 40% indoor test users and device offsets, every policy has larger errors (stale 102.8 m "
+Pp("Indoor users matter most for seamless positioning. With 40% indoor test users and device offsets, every policy has larger errors (stale 102.8 m "
    "in E1 and 85.8 m in E4). In E4, CAFU remains the best label-free policy (64.3 m), 4.0 m better than the model "
    "everywhere (11 of 12 cities, $p = 0.005$) and not different from the whole-grid re-survey ($p = 0.38$). In E1, "
    "CAFU is 3.4 m better than the model everywhere (11 of 12, $p = 0.002$), but the U-Net always is 6.1 m better "
    "than CAFU (9 of 12 cities, $p = 0.042$). The threshold was frozen on outdoor development tests, and for indoor "
    "users at high coverage it rejects a learner that helps; the threshold depends on the user mix used to set it.")
-Pp("Model mismatch. In the preliminary benchmark on the same simulator (cities 500 to 508), we replaced the "
+Pp("The simulator's truth can also differ from the operator's model. In the preliminary benchmark on the same simulator (cities 500 to 508), we replaced the "
    "truth by UMa without buildings, by a model in which 25% or 50% of the antenna gain ignores tilt and azimuth, "
    "and by COST-231 Hata path loss [@cost231]. The gain over stale of the model-based update with learning stayed "
    "significant in E4 for every family (9 of 9 cities, $p = 0.004$). In E1 it was significant for UMa without "
@@ -463,7 +474,7 @@ Pp("Cell-ID gives context for the size of these errors. Cell-ID has availability
 TAB("Hidden-site experiment, Vienna, affected area (22 splits, 17 sites, 5 regions).",
     ["Policy", "Median (m)", "Avail.", "≤100 m", "≤250 m"],
     [["Stale database", "176.6", "0.82", "0.30", "0.53"],
-     ["CAFU (model, no learning)", "160.0", "1.00", "0.36", "0.68"],
+     ["**CAFU (model, no learning)", "**160.0", "**1.00", "**0.36", "**0.68"],
      ["Model + U-Net always", "159.4", "1.00", "0.36", "0.68"],
      ["UMa prior, no buildings", "164.9", "1.00", "0.34", "0.69"],
      ["All-data reference (oracle)", "131.9", "1.00", "0.44", "0.74"],
@@ -558,14 +569,15 @@ Pp("The evidence supports two parts of CAFU and rejects two. Selecting the rule 
    "planning is not better than random roads on real data. Among the baselines, the NN matcher trained on the "
    "updated database is the most accurate in simulation but fails on the sparse real drives, and the 3D building "
    "model adds no significant accuracy over the UMa prior on real data.")
-Pp("Limitations: the simulator's model shares the truth's model family, which favours Rule 2. Real changes are "
-   "emulated by hiding a site that existed, so the site record is the dataset's own estimate, and real "
-   "reconfigurations and faults could not be tested. The real reports come from scanners on vehicles, not from "
-   "handsets or indoor users, and 16 of the 17 sites belong to one operator in one city. With five regions the "
-   "region-level test has little power. The drive arms use a different model fill from Rule 2, which limits "
-   "comparison between Tables {tab:real} and {tab:drive}. Building changes are outside the scope: an earlier test "
-   "that used an oracle building footprint measured the value of a perfect building detector, not of any sensing "
-   "method, and is not reported here.")
+Pp("The study has five limitations. First, the simulator's model shares the truth's model family, which favours "
+   "Rule 2. Second, real changes are emulated by hiding a site that existed, so the site record is the dataset's own "
+   "estimate, and real reconfigurations and faults could not be tested. Third, the real validation is outdoor only: "
+   "the reports come from scanners on vehicles, so the indoor results rest on simulation, where the frozen "
+   "threshold missed a learning gain. Fourth, 16 of the 17 real sites belong to one operator in one city, and with "
+   "five regions the region-level test has little power. Fifth, the drive arms use a different model fill from "
+   "Rule 2, which limits comparison between Tables {tab:real} and {tab:drive}. Building changes are outside the "
+   "scope: an earlier test that used an oracle building footprint measured the value of a perfect building "
+   "detector, not of any sensing method, and is not reported here.")
 
 # =============================================================== VIII
 H1("Conclusion")
@@ -581,5 +593,31 @@ Pp("We proposed a coverage-aware policy that updates a cellular fingerprint data
 
 H1("Data and Code Availability")
 Pp("All data are public or simulated; no operator data are used. The simulator, policy, experiment scripts, "
-   "per-split results, figure scripts and a claim-checking script are released with this paper. The Vienna dataset "
-   "[@vienna] and the building model [@bkm] are available under CC BY 4.0.")
+   "per-split results, figure scripts and a claim-checking script are in the repository "
+   "github.com/ayelnashar/cafu-fpsim, which will be made public on acceptance and is available to reviewers on "
+   "request. The Vienna dataset [@vienna] and the building model [@bkm] are available under CC BY 4.0.")
+
+ACK = ("The author thanks the authors of the Vienna 4G/5G Drive-Test Dataset for releasing it openly. Claude "
+       "(Anthropic) was used to assist with code development, data analysis and language editing; the author "
+       "designed the study, checked every result and takes full responsibility for the content.")
+
+FOOTNOTE = [
+    "This work used only public and simulated data; no operator data were used. (Corresponding author: Ayman Elnashar.)",
+    "Ayman Elnashar is with the Department of Computer and Information Engineering, Khalifa University, Abu Dhabi, "
+    "United Arab Emirates (e-mail: ayman.elnashar@ku.ac.ae), and also with etisalat UAE, United Arab Emirates "
+    "(e-mail: ayelnashar@etisalat.ae).",
+    "Color versions of one or more of the figures in this article are available online at http://ieeexplore.ieee.org",
+]
+
+RUNNING_HEAD = "ELNASHAR: COVERAGE-AWARE UPDATE OF CELLULAR FINGERPRINT DATABASES"
+AUTHOR_LINE = ("Ayman Elnashar", "Senior Member, IEEE")
+BIO = [
+    ("Ayman Elnashar", "Senior Member, IEEE", " received the Ph.D. degree from the University of Birmingham, "
+     "Birmingham, U.K., in 2011."),
+    ("", "", "He is currently Vice President of Technology Strategy, Architecture and Innovation with etisalat UAE, "
+     "and an Adjunct Professor with the Department of Computer and Information Engineering, Khalifa University, "
+     "Abu Dhabi, UAE, and with Canadian University Dubai, Dubai, UAE. He previously held teaching positions with "
+     "Mansoura University and Alexandria University, Egypt. He is the author of several reference books on wireless "
+     "communications published by Wiley. His research interests include cellular positioning, robust adaptive "
+     "beamforming, integrated sensing and communication for 6G, and cloud computing."),
+]
