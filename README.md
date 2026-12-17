@@ -112,3 +112,10 @@ random roads.
 
 Cite the paper (in preparation) and the Vienna dataset: Wiedner et al., *The Vienna 4G/5G Drive-Test Dataset*,
 arXiv:2603.02638; Zenodo DOI 10.5281/zenodo.18322065.
+
+## Manuscript master copy
+
+From v8 on, the master manuscript is the Word file `paper/manuscript/Elnashar_JISPIN_CAFU_v8.docx`. It holds the
+author's own edits made in Word (author line, footnote, acknowledgment, biography and photo), which are not in
+`paper/content.py`. Do not regenerate the manuscript with `paper/build_jispin.py` without first carrying those
+edits into `paper/content.py`; edit the Word file directly instead.
