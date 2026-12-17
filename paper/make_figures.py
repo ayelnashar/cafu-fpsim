@@ -30,7 +30,7 @@ from matplotlib.patches import Rectangle
 V6 = f"{RES}/v6"
 S7 = json.load(open(f"{RES}/v7/summary_v7.json")); CN = f"cafu_k{S7['kappa0_mixed']:g}"; CO = f"cafu_k{S7['kappa0_outdoor']:g}"
 # ------------------------------------------------ Fig. 1: CAFU framework (separate script, vector + 600 dpi)
-import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "paper", "fig1_framework.py")], check=True)
+import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "paper", "fig1_framework_v4.py")], check=True)
 
 # ------------------------------------------------ CDFs (simulated, cities 500-511): two panels, few curves
 def cdf_panel(ax, exp, meth, tag):
